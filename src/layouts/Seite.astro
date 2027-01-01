@@ -18,9 +18,9 @@ const { title, description, entwurf = false, jsonLd = [] } = Astro.props;
 
 <Base title={title} description={description} jsonLd={[breadcrumbLd([{ label: title, href: Astro.url.pathname }]), ...jsonLd]}>
   <Crumbs items={[{ label: title }]} />
-  <section class="abschnitt-eng huelle">
-    <div class="seitenkopf" style="margin-bottom:var(--space-xl)">
-      <h1>{title}</h1>
+  <section class="huelle abschnitt-eng">
+    <div class="seitenkopf" style="margin-bottom:2rem">
+      <h1 style="font-size:clamp(2.1rem,4.4vw,3.4rem)">{title}</h1>
     </div>
     <div class="prosa">
       {

@@ -12,13 +12,18 @@ import { breadcrumbLd } from '../../lib/schema';
   jsonLd={breadcrumbLd([{ label: 'Alle Geräte', href: '/produkte/' }])}
 >
   <Crumbs items={[{ label: 'Alle Geräte' }]} />
-  <section class="abschnitt-eng huelle">
-    <div class="seitenkopf">
-      <h1>Alle Geräte</h1>
-      <p>Sieben Stück, bewusst wenige. An jedem steht, welches Licht es abgibt.</p>
-    </div>
-    <div class="produkt-raster" style="margin-top:var(--space-xl)">
-      {products.map((p) => <ProductCard product={p} heading="h2" />)}
+  <div class="huelle">
+    <header class="banner">
+      <img src="/bilder/abendroutine-spiegel.jpg" alt="" width="1800" height="1200" />
+      <div>
+        <h1>Alle Geräte</h1>
+        <p>Sieben Stück, bewusst wenige. An jedem steht, welches Licht es abgibt.</p>
+      </div>
+    </header>
+  </div>
+  <section class="huelle abschnitt-eng">
+    <div class="produkt-raster">
+      {products.map((p, i) => <div class="auftritt" data-verz={String(i % 4)}><ProductCard product={p} heading="h2" /></div>)}
     </div>
   </section>
 </Base>

@@ -1,46 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
-import { products } from '../data/products';
-import { site, euro } from '../data/site';
+import { site } from '../data/site';
 ---
 
 <Base title="Warenkorb" description="Dein Warenkorb bei Licht & Haut." noindex>
-  <section class="abschnitt-eng huelle">
+  <section class="huelle abschnitt-eng">
     <div class="seitenkopf">
-      <h1>Warenkorb</h1>
+      <h1 style="font-size:clamp(2.1rem,4.4vw,3.4rem)">Warenkorb</h1>
     </div>
 
-    <div data-korb-leer hidden>
-      <p class="mass" style="margin-block:var(--space-lg)">Noch leer. Such dir ein Gerät aus, dann steht es hier.</p>
+    <div class="schublade-leer" data-korb-leer>
+      <p>Noch ist nichts drin. Such dir ein Gerät aus, dann liegt es hier.</p>
       <a class="knopf" href="/produkte/">Geräte ansehen</a>
     </div>
 
-    <div class="korb-raster" data-korb-voll hidden>
-      <div>
-        {
-          products.map((p) => (
-            <article class="korb-zeile" data-zeile={p.slug} data-preis={p.priceCents} hidden>
-              <div>
-                <h2>
-                  <a href={`/produkte/${p.slug}/`}>{p.title}</a>
-                </h2>
-                <p class="leise klein">{euro(p.priceCents)} pro Stück</p>
-                <div class="korb-bedienung">
-                  <div class="menge">
-                    <button type="button" data-menge-schritt="-1" aria-label="Menge verringern">−</button>
-                    <input type="number" data-menge value="1" min="1" max="10" inputmode="numeric" aria-label={`Menge ${p.title}`} />
-                    <button type="button" data-menge-schritt="1" aria-label="Menge erhöhen">+</button>
-                  </div>
-                  <button type="button" class="entfernen" data-entfernen>Entfernen</button>
-                </div>
-              </div>
-              <p class="preis" data-zeilensumme />
-            </article>
-          ))
-        }
-      </div>
-
-      <aside class="korb-summe" aria-label="Zusammenfassung">
+    <div class="korb-seite" data-korb-voll hidden>
+      <div data-korb-liste></div>
+      <aside class="schublade-fuss" aria-label="Zusammenfassung">
+        <div class="versand-balken" style="padding:0">
+          <span data-versand-text></span>
+          <div><i data-versand-balken></i></div>
+        </div>
         <dl>
           <dt>Zwischensumme</dt>
           <dd data-zwischensumme></dd>
@@ -49,95 +29,14 @@ import { site, euro } from '../data/site';
           <dt class="gesamt">Gesamt</dt>
           <dd class="gesamt" data-gesamt></dd>
         </dl>
-        <p class="leise klein">
-          Alle Preise inklusive Mehrwertsteuer. Lieferzeit {site.shipping.deliveryText}.
-          <span data-versandhinweis></span>
-        </p>
         <button class="knopf knopf-breit" type="button" data-zur-kasse>Zur Kasse</button>
         <p class="fehler klein" data-kasse-fehler role="alert" hidden></p>
         <p class="leise klein">
-          Im nächsten Schritt gibst du Adresse und Zahlungsart bei unserem Zahlungsdienst Stripe ein.
-          Mit der Bestellung akzeptierst du unsere <a href="/agb/">AGB</a> und nimmst die
-          <a href="/widerruf/">Widerrufsbelehrung</a> zur Kenntnis.
+          Alle Preise inklusive Mehrwertsteuer. Lieferzeit {site.shipping.deliveryText}. Im nächsten
+          Schritt gibst du Adresse und Zahlungsart bei unserem Zahlungsdienst Stripe ein. Es gelten
+          unsere <a href="/agb/">AGB</a> und die <a href="/widerruf/">Widerrufsbelehrung</a>.
         </p>
       </aside>
     </div>
   </section>
-
-  <script define:vars={{ freeFrom: site.shipping.freeFromCents, fee: site.shipping.feeCents }}>
-    window.__versand = { freeFrom, fee };
-  </script>
-  <script>
-    import { readCart, setQty } from '../scripts/cart.ts';
-
-    const { freeFrom, fee } = (window as any).__versand as { freeFrom: number; fee: number };
-    const euro = (cents: number) =>
-      (cents / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
-    const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
-
-    function render() {
-      const cart = readCart();
-      const rows = document.querySelectorAll<HTMLElement>('[data-zeile]');
-      let subtotal = 0;
-      let shown = 0;
-      rows.forEach((row) => {
-        const line = cart.find((l) => l.slug === row.dataset.zeile);
-        row.hidden = !line;
-        if (!line) return;
-        shown += 1;
-        const sum = Number(row.dataset.preis) * line.qty;
-        subtotal += sum;
-        row.querySelector<HTMLInputElement>('[data-menge]')!.value = String(line.qty);
-        row.querySelector<HTMLElement>('[data-zeilensumme]')!.textContent = euro(sum);
-      });
-      $('[data-korb-leer]').hidden = shown > 0;
-      $('[data-korb-voll]').hidden = shown === 0;
-      const shipping = subtotal >= freeFrom ? 0 : fee;
-      $('[data-zwischensumme]').textContent = euro(subtotal);
-      $('[data-versand]').textContent = shipping === 0 ? 'kostenlos' : euro(shipping);
-      $('[data-gesamt]').textContent = euro(subtotal + shipping);
-      $('[data-versandhinweis]').textContent =
-        shipping === 0 ? '' : ` Noch ${euro(freeFrom - subtotal)} bis zum kostenlosen Versand.`;
-    }
-
-    document.addEventListener('change', (event) => {
-      const input = (event.target as HTMLElement).closest<HTMLInputElement>('[data-zeile] [data-menge]');
-      if (!input) return;
-      const row = input.closest<HTMLElement>('[data-zeile]')!;
-      setQty(row.dataset.zeile!, Math.max(1, Number(input.value) || 1));
-    });
-
-    document.addEventListener('click', async (event) => {
-      const target = event.target as HTMLElement;
-      const remove = target.closest('[data-entfernen]');
-      if (remove) {
-        setQty(remove.closest<HTMLElement>('[data-zeile]')!.dataset.zeile!, 0);
-        return;
-      }
-      const pay = target.closest<HTMLButtonElement>('[data-zur-kasse]');
-      if (!pay) return;
-      const error = $('[data-kasse-fehler]');
-      error.hidden = true;
-      pay.disabled = true;
-      pay.textContent = 'Kasse wird geöffnet';
-      try {
-        const response = await fetch('/api/checkout', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ items: readCart() }),
-        });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || !data.url) throw new Error(data.error || 'Die Kasse ist gerade nicht erreichbar.');
-        window.location.href = data.url;
-      } catch (err) {
-        error.textContent = `${(err as Error).message} Bitte versuche es in einem Moment noch einmal.`;
-        error.hidden = false;
-        pay.disabled = false;
-        pay.textContent = 'Zur Kasse';
-      }
-    });
-
-    document.addEventListener('warenkorb:geaendert', render);
-    render();
-  </script>
 </Base>

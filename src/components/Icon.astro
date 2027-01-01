@@ -1,0 +1,19 @@
+---
+// Small line icons, drawn in the current text colour.
+interface Props {
+  name: 'lkw' | 'zurueck' | 'schloss' | 'auge' | 'uhr' | 'stern';
+}
+const { name } = Astro.props;
+const pfade: Record<Props['name'], string> = {
+  lkw: 'M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  zurueck: 'M4 9h11a5 5 0 0 1 0 10H8M4 9l4-4M4 9l4 4',
+  schloss: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3',
+  auge: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  uhr: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  stern: 'M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z',
+};
+---
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={pfade[name]} />
+</svg>

@@ -5,8 +5,8 @@
 // Before launch, for every product:
 //   supplierUrl   link to the AliExpress listing (EU warehouse) you order from
 //   supplierCents what that listing costs including shipping, in cents
-//   image         path of a real product photo in /public/produkte/ (the drawn
-//                 illustration is used until then)
+//   image         replace the stand-in photo with a real product photo in
+//                 /public/produkte/ and delete the line `symbolbild: true`
 //   specs         replace every `null` with the value from the listing; rows that
 //                 are still null are not shown on the page
 
@@ -19,7 +19,16 @@ export interface Product {
   priceCents: number;
   collection: 'led-masken' | 'rotlicht-geraete' | 'zubehoer';
   art: Art;
+  /** Main picture, shown on cards and first on the product page. */
   image?: string;
+  /** Where to crop the picture, as a CSS object-position value. */
+  imagePos?: string;
+  /** Second picture for the product page (mood or detail). */
+  image2?: string;
+  /** True while the picture is a stand-in and not a photo of the actual product. */
+  symbolbild?: boolean;
+  /** Small label on the card, for example "Set". */
+  badge?: string;
   /** Wavelengths in nanometres the device emits, shown on the wavelength scale. */
   waves: number[];
   highlights: string[];
@@ -41,6 +50,10 @@ const maskSteps = [
 export const products: Product[] = [
   {
     slug: 'led-gesichtsmaske-silikon',
+    image: '/bilder/led-maske-rot.jpg',
+    image2: '/bilder/gesicht-im-licht.jpg',
+    symbolbild: true,
+    badge: 'Unser Liebling',
     title: 'LED-Gesichtsmaske aus Silikon',
     short: 'Weiche Maske mit Rot, Nahinfrarot und Blau. Kabellos, mit Timer.',
     priceCents: 9900,
@@ -73,6 +86,10 @@ export const products: Product[] = [
   },
   {
     slug: 'led-maske-gesicht-hals',
+    image: '/bilder/led-maske-gesicht-hals.jpg',
+    image2: '/bilder/haut-nah.jpg',
+    symbolbild: true,
+    badge: 'Gesicht + Hals',
     title: 'LED-Maske für Gesicht und Hals',
     short: 'Maske mit Halsteil, für Gesicht, Hals und Dekolleté in einer Anwendung.',
     priceCents: 12900,
@@ -105,6 +122,9 @@ export const products: Product[] = [
   },
   {
     slug: 'led-handmaske',
+    image: '/bilder/haende-pflege.jpg',
+    image2: '/bilder/creme-textur.jpg',
+    symbolbild: true,
     title: 'LED-Handmaske',
     short: 'Handschuhform mit roten und nahinfraroten LEDs für die Handrücken.',
     priceCents: 5900,
@@ -139,6 +159,10 @@ export const products: Product[] = [
   },
   {
     slug: 'rotlicht-handgeraet',
+    image: '/bilder/rotlicht-geraet-am-arm.jpg',
+    image2: '/bilder/serum-auftragen.jpg',
+    symbolbild: true,
+    badge: 'Zum Einstieg',
     title: 'Rotlicht-Handgerät',
     short: 'Kleines Gerät für einzelne Partien wie Stirn, Wangen oder Kinn.',
     priceCents: 4900,
@@ -169,6 +193,9 @@ export const products: Product[] = [
   },
   {
     slug: 'rotlicht-panel-tisch',
+    image: '/bilder/rotlicht-panel.jpg',
+    image2: '/bilder/rotlicht-am-fenster.jpg',
+    symbolbild: true,
     title: 'Rotlicht-Panel für den Tisch',
     short: 'Standgerät für größere Flächen: Gesicht, Dekolleté, Schultern oder Beine.',
     priceCents: 11900,
@@ -204,6 +231,10 @@ export const products: Product[] = [
   },
   {
     slug: 'led-hals-dekollete-aufsatz',
+    image: '/bilder/portrait-abendlicht.jpg',
+    imagePos: '50% 35%',
+    image2: '/bilder/led-maske-gesicht-hals.jpg',
+    symbolbild: true,
     title: 'LED-Aufsatz für Hals und Dekolleté',
     short: 'Eigenes Teil für Hals und Dekolleté, wenn du schon eine Gesichtsmaske hast.',
     priceCents: 6900,
@@ -238,6 +269,9 @@ export const products: Product[] = [
   },
   {
     slug: 'led-schutzbrille',
+    image: '/bilder/hand-im-rotlicht.jpg',
+    image2: '/bilder/rotlicht-panel.jpg',
+    symbolbild: true,
     title: 'Schutzbrille für LED-Anwendungen',
     short: 'Lichtdichter Augenschutz für Maske, Handgerät und Panel.',
     priceCents: 990,

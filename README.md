@@ -28,8 +28,9 @@ The shop is built but not live. Run `npm run launch-check` to see what is open.
 | Questions and answers | `src/data/faq.ts` |
 | Guide articles (Markdown) | `src/content/ratgeber/` |
 | Pages | `src/pages/` |
-| Colours, type, layout | `src/styles/tokens.css` (theme), `src/styles/global.css` (pages) |
-| Product picture slot (shows wavelengths until a photo exists) | `src/components/ProductArt.astro` |
+| Colours, type, layout | `src/styles/global.css` |
+| Cart, slider, switcher and other interactions | `src/scripts/` |
+| Photographs | `public/bilder/` |
 | Checkout and order functions | `functions/api/` |
 
 ## Commands
@@ -67,13 +68,18 @@ explains how to run it.
 
 ## Design
 
-The look follows the "Manifesto" theme from Hallmark (`~/work/design-refs/hallmark`):
-a warm near-black sheet, Anton capitals at poster size, Public Sans for body
-text, hairlines, square edges and one red. Rules that keep it from drifting:
-every colour and font comes from a token in `tokens.css`, red is only for the
-one word in the hero, the primary button, and the single red band, and there are
-no drawn stand-in pictures. Product photos go into the picture slots; cards
-print them in the theme's duotone, the product page shows them in colour.
+A soft, photo-led beauty shop: warm cream ground, blush and peach washes, a
+rose-to-peach gradient on the main buttons, Fraunces for headlines and DM Sans
+for text. Movement is part of it: a hero picture slider, a moving announcement
+strip, reveal on scroll, hover effects on cards, a slide-in cart with a
+free-shipping bar, a light-colour switcher, a product gallery and a sticky buy
+bar. All of it switches off for visitors who ask for reduced motion.
+
+The photographs in `public/bilder/` are from Unsplash (Unsplash License, free
+for commercial use; photographers are credited in the footer and listed in
+`src/data/site.ts`). On products they are stand-ins marked "Symbolbild": they
+do not show the actual device. Replace them with the supplier's photos before
+launch; `npm run launch-check` lists every product that still has one.
 
 ## Rules for texts
 

@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { products } from '../../data/products';
-import { collections } from '../../data/site';
+import { collections, artikelBild } from '../../data/site';
 import { breadcrumbLd } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -15,6 +15,11 @@ const { kollektion } = Astro.props;
 const liste = products.filter((p) => p.collection === kollektion.slug);
 const slugs = new Set(liste.flatMap((p) => p.articles));
 const artikel = (await getCollection('ratgeber')).filter((a) => slugs.has(a.id)).slice(0, 3);
+const bannerBild: Record<string, string> = {
+  'led-masken': 'gesicht-im-licht',
+  'rotlicht-geraete': 'rotlicht-am-fenster',
+  zubehoer: 'hand-im-rotlicht',
+};
 ---
 
 <Base
@@ -23,32 +28,40 @@ const artikel = (await getCollection('ratgeber')).filter((a) => slugs.has(a.id))
   jsonLd={breadcrumbLd([{ label: kollektion.title, href: `/kollektion/${kollektion.slug}/` }])}
 >
   <Crumbs items={[{ label: kollektion.title }]} />
-  <section class="abschnitt-eng huelle">
-    <div class="seitenkopf">
-      <h1>{kollektion.heading}</h1>
-      <p>{kollektion.intro}</p>
-    </div>
-    <div class="produkt-raster" style="margin-top:var(--space-xl)">
-      {liste.map((p) => <ProductCard product={p} heading="h2" />)}
+  <div class="huelle">
+    <header class="banner">
+      <img src={`/bilder/${bannerBild[kollektion.slug]}.jpg`} alt="" width="1800" height="1200" />
+      <div>
+        <h1>{kollektion.heading}</h1>
+        <p>{kollektion.intro}</p>
+      </div>
+    </header>
+  </div>
+
+  <section class="huelle abschnitt-eng">
+    <div class="produkt-raster">
+      {liste.map((p, i) => <div class="auftritt" data-verz={String(i % 4)}><ProductCard product={p} heading="h2" /></div>)}
     </div>
   </section>
 
   {
     artikel.length > 0 && (
-      <section class="abschnitt-eng huelle">
-        <div class="kopfzeile">
-          <h2>Erst lesen, dann kaufen</h2>
+      <section class="huelle abschnitt-eng">
+        <div class="kopfzeile auftritt">
+          <span class="marke-klein">Ratgeber</span>
+          <h2>Vor dem Kauf lesen</h2>
         </div>
-        <ul class="reihen">
-          {artikel.map((a) => (
-            <li>
-              <a href={`/ratgeber/${a.id}/`}>
-                <h3>{a.data.title}</h3>
-                <p>{a.data.description}</p>
-              </a>
-            </li>
+        <div class="ratgeber-liste">
+          {artikel.map((a, i) => (
+            <a class="ratgeber-karte auftritt" data-verz={String(i)} href={`/ratgeber/${a.id}/`}>
+              <figure>
+                <img src={`/bilder/${artikelBild[a.id]}.jpg`} alt="" width="900" height="600" loading="lazy" />
+              </figure>
+              <h3>{a.data.title}</h3>
+              <p>{a.data.description}</p>
+            </a>
           ))}
-        </ul>
+        </div>
       </section>
     )
   }

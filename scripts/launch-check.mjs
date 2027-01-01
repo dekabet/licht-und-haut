@@ -14,7 +14,8 @@ for (const p of products) {
   if (p.supplierCents === null) open.push(`${p.slug}: no supplier price (supplierCents)`);
   else if (p.supplierCents > p.priceCents * 0.45)
     open.push(`${p.slug}: supplier price is above 45% of the retail price`);
-  if (!p.image) open.push(`${p.slug}: no product photo yet, the drawn illustration is shown`);
+  if (!p.image) open.push(`${p.slug}: no product photo`);
+  else if (p.symbolbild) open.push(`${p.slug}: the picture is a stand-in photo, not the actual product`);
   const missing = p.specs.filter(([, v]) => v === null).map(([label]) => label);
   if (missing.length) open.push(`${p.slug}: technical data missing: ${missing.join(', ')}`);
 }

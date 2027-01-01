@@ -1,7 +1,6 @@
 ---
 import type { Product } from '../data/products';
 import { euro } from '../data/site';
-import ProductArt from './ProductArt.astro';
 
 interface Props {
   product: Product;
@@ -9,11 +8,37 @@ interface Props {
 }
 
 const { product, heading: Heading = 'h3' } = Astro.props;
+const farbe = (nm: number) => (nm < 500 ? 'blau' : nm < 720 ? 'rot' : 'nir');
+const name = (nm: number) => (nm < 500 ? 'Blau' : nm < 720 ? 'Rot' : 'Nahinfrarot');
 ---
 
-<a class="produkt-karte" href={`/produkte/${product.slug}/`}>
-  <ProductArt title={product.title} waves={product.waves} image={product.image} />
-  <Heading>{product.title}</Heading>
-  <p class="leise klein">{product.short}</p>
+<article class="produkt-karte">
+  <div class="bild">
+    {product.badge && <span class="schild">{product.badge}</span>}
+    {
+      product.image && (
+        <img
+          src={product.image}
+          alt={product.title}
+          width="800"
+          height="1000"
+          loading="lazy"
+          style={product.imagePos ? `object-position:${product.imagePos}` : undefined}
+        />
+      )
+    }
+    {product.image2 && <img class="bild-zweites" src={product.image2} alt="" width="800" height="1000" loading="lazy" />}
+    <button class="schnell" type="button" data-in-den-korb={product.slug}>In den Warenkorb</button>
+  </div>
+  <Heading><a class="titel" href={`/produkte/${product.slug}/`}>{product.title}</a></Heading>
+  <p class="leise klein kurz">{product.short}</p>
+  {
+    product.waves.length > 0 && (
+      <p class="wellen-punkte">
+        {product.waves.map((nm) => <i class={`punkt-${farbe(nm)}`} />)}
+        <span>{product.waves.map(name).join(', ')}</span>
+      </p>
+    )
+  }
   <p class="preis">{euro(product.priceCents)}</p>
-</a>
+</article>

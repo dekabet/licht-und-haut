@@ -24,7 +24,9 @@ for (const file of files) {
   if (file.endsWith('.html')) {
     const depth = relative(to, file).split(sep).length - 1;
     const up = depth === 0 ? './' : '../'.repeat(depth);
-    const html = readFileSync(file, 'utf8').replace(
+    const html = readFileSync(file, 'utf8')
+      .replace('data-basis="/" data-datei=""', `data-basis="${up}" data-datei="index.html"`)
+      .replace(
       /\b(href|src)="\/(?!\/)([^"]*)"/g,
       (_, attr, path) =>
         `${attr}="${up}${path.replace(/^_astro\//, 'assets/')}${path === '' || path.endsWith('/') ? 'index.html' : ''}"`,

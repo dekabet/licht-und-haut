@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
+import { artikelBild } from '../../data/site';
 import { breadcrumbLd } from '../../lib/schema';
 
 const artikel = (await getCollection('ratgeber')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'de'));
@@ -13,22 +14,29 @@ const artikel = (await getCollection('ratgeber')).sort((a, b) => a.data.title.lo
   jsonLd={breadcrumbLd([{ label: 'Ratgeber', href: '/ratgeber/' }])}
 >
   <Crumbs items={[{ label: 'Ratgeber' }]} />
-  <section class="abschnitt-eng huelle">
-    <div class="seitenkopf">
-      <h1>Ratgeber</h1>
-      <p>Was eine LED-Maske kann, was nicht, und worauf du beim Kauf achtest. Ohne Wunder.</p>
-    </div>
-    <ul class="reihen" style="margin-top:var(--space-xl);border-top:var(--rule-bar) solid var(--color-ink)">
+  <div class="huelle">
+    <header class="banner">
+      <img src="/bilder/portrait-abendlicht.jpg" alt="" width="1200" height="1800" style="object-position:50% 30%" />
+      <div>
+        <h1>Ratgeber</h1>
+        <p>Was eine LED-Maske kann, was nicht, und worauf du beim Kauf achtest.</p>
+      </div>
+    </header>
+  </div>
+  <section class="huelle abschnitt-eng">
+    <div class="ratgeber-liste">
       {
-        artikel.map((a) => (
-          <li>
-            <a href={`/ratgeber/${a.id}/`}>
-              <h2>{a.data.title}</h2>
-              <p>{a.data.description}</p>
-            </a>
-          </li>
+        artikel.map((a, i) => (
+          <a class="ratgeber-karte auftritt" data-verz={String(i % 3)} href={`/ratgeber/${a.id}/`}>
+            <figure>
+              <img src={`/bilder/${artikelBild[a.id]}.jpg`} alt="" width="900" height="600" loading="lazy" />
+            </figure>
+            <h2>{a.data.title}</h2>
+            <p>{a.data.description}</p>
+            <span class="weiter">Weiterlesen</span>
+          </a>
         ))
       }
-    </ul>
+    </div>
   </section>
 </Base>

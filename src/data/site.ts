@@ -64,3 +64,32 @@ export const collections = [
 export function euro(cents: number): string {
   return (cents / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 }
+
+// Photo credits. All pictures are from Unsplash under the Unsplash License
+// (free to use, also commercially). They are stand-ins until real product photos exist.
+export const fotos = [
+  'Nico Wagemans',
+  'Andreas Conrad FrontRowSociety',
+  'Fleur Kaan',
+  'Christian Agbede',
+  'Mohamed hamdi',
+  'Laura Jaeger',
+  'Kelsey Curtis',
+  'Jocelyn Morales',
+  'Nataliya Melnychuk',
+  'Julius Toltesi',
+  'Salvador Escalante',
+  'Mustafi Numann',
+];
+
+// Picture for each guide article (file name in /public/bilder).
+export const artikelBild: Record<string, string> = {
+  'led-maske-farben-bedeutung': 'hand-im-rotlicht',
+  'led-maske-anwendung': 'abendroutine-spiegel',
+  'guenstige-led-maske-oder-markengeraet': 'led-maske-rot',
+  'led-maske-wellenlaenge': 'rotlicht-panel',
+  'led-maske-empfindliche-haut': 'haut-nah',
+  'rotlicht-panel-oder-maske': 'rotlicht-am-fenster',
+  'led-maske-kaufen-checkliste': 'led-maske-gesicht-hals',
+  'rotlicht-zuhause-einsteiger': 'gesicht-im-licht',
+};

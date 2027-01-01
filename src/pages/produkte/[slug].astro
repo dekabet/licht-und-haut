@@ -2,11 +2,10 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
-import ProductArt from '../../components/ProductArt.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import WaveScale from '../../components/WaveScale.astro';
+import Icon from '../../components/Icon.astro';
 import { products, type Product } from '../../data/products';
-import { site, collections, euro } from '../../data/site';
+import { site, collections, euro, artikelBild } from '../../data/site';
 import { breadcrumbLd, productLd } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -24,12 +23,15 @@ const alleArtikel = await getCollection('ratgeber');
 const artikel = product.articles
   .map((slug) => alleArtikel.find((a) => a.id === slug))
   .filter((a) => a !== undefined);
-const weitere = products.filter((p) => p.slug !== product.slug && p.collection === product.collection).slice(0, 3);
+const weitere = products.filter((p) => p.slug !== product.slug).slice(0, 4);
 const pfad = [
   { label: kollektion.title, href: `/kollektion/${kollektion.slug}/` },
   { label: product.title, href: `/produkte/${product.slug}/` },
 ];
 const versandfrei = product.priceCents >= site.shipping.freeFromCents;
+const bilder = [product.image, product.image2].filter((b) => b !== undefined);
+const name = (nm: number) => (nm < 500 ? 'Blau' : nm < 720 ? 'Rot' : 'Nahinfrarot');
+const farbe = (nm: number) => (nm < 500 ? 'blau' : nm < 720 ? 'rot' : 'nir');
 ---
 
 <Base
@@ -41,26 +43,66 @@ const versandfrei = product.priceCents >= site.shipping.freeFromCents;
   <Crumbs items={[{ label: kollektion.title, href: `/kollektion/${kollektion.slug}/` }, { label: product.title }]} />
 
   <section class="huelle produkt">
-    <ProductArt title={product.title} waves={product.waves} image={product.image} farbig />
+    <div class="galerie" data-galerie>
+      <div class="galerie-gross">
+        {
+          bilder.map((bild, i) => (
+            <img
+              class:list={[{ aktiv: i === 0 }]}
+              src={bild}
+              alt={i === 0 ? product.title : ''}
+              width="1400"
+              height="1400"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              style={i === 0 && product.imagePos ? `object-position:${product.imagePos}` : undefined}
+            />
+          ))
+        }
+        {product.symbolbild && <span class="galerie-hinweis">Symbolbild</span>}
+      </div>
+      {
+        bilder.length > 1 && (
+          <div class="galerie-klein">
+            {bilder.map((bild, i) => (
+              <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Bild ${i + 1} zeigen`}>
+                <img src={bild} alt="" width="184" height="184" loading="lazy" />
+              </button>
+            ))}
+          </div>
+        )
+      }
+    </div>
 
-    <div>
+    <div class="produkt-info">
+      {product.badge && <span class="marke-klein">{product.badge}</span>}
       <h1>{product.title}</h1>
-      <p class="produkt-kurz">{product.short}</p>
+      <p class="leise">{product.short}</p>
 
-      <p class="preis-gross">{euro(product.priceCents)}</p>
-      <p class="leise klein">
-        inklusive Mehrwertsteuer, {
-          versandfrei ? (
-            <>
-              <a href="/versand/">Versand</a> kostenlos
-            </>
-          ) : (
-            <>
-              zuzüglich <a href="/versand/">Versand</a>
-            </>
-          )
-        }. Lieferzeit {site.shipping.deliveryText}.
-      </p>
+      {
+        product.waves.length > 0 && (
+          <p class="wellen-punkte">
+            {product.waves.map((nm) => <i class={`punkt-${farbe(nm)}`} />)}
+            <span>{product.waves.map((nm) => `${name(nm)} ${nm} nm`).join(', ')}</span>
+          </p>
+        )
+      }
+
+      <div>
+        <p class="preis-gross">{euro(product.priceCents)}</p>
+        <p class="leise klein" style="margin-top:.4rem">
+          inklusive Mehrwertsteuer, {
+            versandfrei ? (
+              <>
+                <a href="/versand/">Versand</a> kostenlos
+              </>
+            ) : (
+              <>
+                zuzüglich <a href="/versand/">Versand</a>
+              </>
+            )
+          }
+        </p>
+      </div>
 
       <div class="kauf" data-kauf>
         <div class="menge">
@@ -68,106 +110,111 @@ const versandfrei = product.priceCents >= site.shipping.freeFromCents;
           <input type="number" data-menge value="1" min="1" max="10" inputmode="numeric" aria-label="Menge" />
           <button type="button" data-menge-schritt="1" aria-label="Menge erhöhen">+</button>
         </div>
-        <button class="knopf knopf-breit" type="button" data-in-den-korb={product.slug} data-titel={product.title}>
-          In den Warenkorb
-        </button>
+        <button class="knopf knopf-breit" type="button" data-in-den-korb={product.slug}>In den Warenkorb</button>
       </div>
 
-      <ul class="punkte">
+      <div class="zusagen">
+        <span><Icon name="lkw" /> Lieferung in {site.shipping.deliveryText} aus der EU, ohne Zoll</span>
+        <span><Icon name="zurueck" /> 14 Tage Widerrufsrecht</span>
+        <span><Icon name="schloss" /> Sichere Zahlung über Stripe</span>
+      </div>
+
+      <ul class="haken">
         {product.highlights.map((h) => <li>{h}</li>)}
       </ul>
 
-      {
-        product.waves.length > 0 && (
-          <div class="block">
-            <h2>Das Licht dieses Geräts</h2>
-            <WaveScale waves={product.waves} />
+      <div class="klappen">
+        <details open>
+          <summary>Was es ist</summary>
+          <div class="klappen-inhalt">
+            {product.description.map((text) => <p>{text}</p>)}
           </div>
-        )
-      }
-
-      <div class="block">
-        <h2>Was es ist</h2>
-        {product.description.map((text) => <p>{text}</p>)}
+        </details>
+        <details>
+          <summary>So nutzt du es</summary>
+          <div class="klappen-inhalt">
+            <ol>
+              {product.steps.map((step) => <li>{step}</li>)}
+            </ol>
+          </div>
+        </details>
+        {
+          specs.length > 0 && (
+            <details>
+              <summary>Technische Daten</summary>
+              <div class="klappen-inhalt">
+                <table class="tabelle">
+                  <tbody>
+                    {specs.map(([label, value]) => (
+                      <tr>
+                        <th scope="row">{label}</th>
+                        <td>{value}</td>
+                      </tr>
+                    ))}
+                    <tr>
+                      <th scope="row">Lieferumfang</th>
+                      <td>{product.included.join(', ')}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          )
+        }
+        {
+          product.waves.length > 0 && (
+            <details>
+              <summary>Bitte beachten</summary>
+              <div class="klappen-inhalt">
+                <p>
+                  Nicht direkt in die LEDs blicken und den Augenschutz nutzen. Sprich vor der
+                  Anwendung mit deiner Ärztin oder deinem Arzt, wenn du lichtempfindlich bist,
+                  Medikamente nimmst, die die Haut lichtempfindlich machen, schwanger bist oder an
+                  Epilepsie leidest. Das Gerät ist ein Kosmetikgerät und kein Medizinprodukt.
+                </p>
+              </div>
+            </details>
+          )
+        }
       </div>
-
-      <div class="block">
-        <h2>So nutzt du es</h2>
-        <ol class="schritte">
-          {product.steps.map((step) => <li><span>{step}</span></li>)}
-        </ol>
-      </div>
-
-      {
-        specs.length > 0 && (
-          <div class="block">
-            <h2>Technische Daten</h2>
-            <table class="tabelle">
-              <tbody>
-                {specs.map(([label, value]) => (
-                  <tr>
-                    <th scope="row">{label}</th>
-                    <td>{value}</td>
-                  </tr>
-                ))}
-                <tr>
-                  <th scope="row">Lieferumfang</th>
-                  <td>{product.included.join(', ')}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        )
-      }
-
-      {
-        product.waves.length > 0 && (
-          <div class="block hinweis">
-            <h2>Bitte beachten</h2>
-            <p>
-              Nicht direkt in die LEDs blicken und den Augenschutz nutzen. Sprich vor der Anwendung
-              mit deiner Ärztin oder deinem Arzt, wenn du lichtempfindlich bist, Medikamente nimmst,
-              die die Haut lichtempfindlich machen, schwanger bist oder an Epilepsie leidest. Das
-              Gerät ist ein Kosmetikgerät und kein Medizinprodukt.
-            </p>
-          </div>
-        )
-      }
     </div>
   </section>
 
   {
     artikel.length > 0 && (
       <section class="huelle abschnitt-eng">
-        <div class="kopfzeile">
-          <h2>Dazu im Ratgeber</h2>
+        <div class="kopfzeile auftritt">
+          <span class="marke-klein">Ratgeber</span>
+          <h2>Gut zu wissen</h2>
         </div>
-        <ul class="reihen">
-          {artikel.map((a) => (
-            <li>
-              <a href={`/ratgeber/${a.id}/`}>
-                <h3>{a.data.title}</h3>
-                <p>{a.data.description}</p>
-              </a>
-            </li>
+        <div class="ratgeber-liste">
+          {artikel.map((a, i) => (
+            <a class="ratgeber-karte auftritt" data-verz={String(i)} href={`/ratgeber/${a.id}/`}>
+              <figure>
+                <img src={`/bilder/${artikelBild[a.id]}.jpg`} alt="" width="900" height="600" loading="lazy" />
+              </figure>
+              <h3>{a.data.title}</h3>
+              <p>{a.data.description}</p>
+            </a>
           ))}
-        </ul>
+        </div>
       </section>
     )
   }
 
-  {
-    weitere.length > 0 && (
-      <section class="huelle abschnitt-eng">
-        <div class="kopfzeile" style="margin-bottom:var(--space-xl)">
-          <h2>Passt dazu</h2>
-        </div>
-        <div class="produkt-raster">
-          {weitere.map((p) => (
-            <ProductCard product={p} />
-          ))}
-        </div>
-      </section>
-    )
-  }
+  <section class="huelle abschnitt-eng">
+    <div class="kopfzeile auftritt">
+      <h2>Passt dazu</h2>
+    </div>
+    <div class="produkt-raster">
+      {weitere.map((p, i) => <div class="auftritt" data-verz={String(i)}><ProductCard product={p} /></div>)}
+    </div>
+  </section>
+
+  <div class="kaufleiste" data-kaufleiste>
+    <span>
+      <span class="name">{product.title}, </span><strong>{euro(product.priceCents)}</strong>
+    </span>
+    <button class="knopf" type="button" data-in-den-korb={product.slug}>In den Warenkorb</button>
+  </div>
 </Base>

@@ -12,8 +12,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "latest",
-    "@fontsource-variable/public-sans": "^6.0.2",
-    "@fontsource/anton": "^6.0.2",
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource-variable/fraunces": "^6.0.3",
     "astro": "latest"
   },
   "devDependencies": {

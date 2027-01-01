@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { products } from '../../data/products';
+import { artikelBild } from '../../data/site';
 import { articleLd, breadcrumbLd, faqLd } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -28,11 +29,14 @@ const ld = [
 
 <Base title={title} description={description} ogType="article" jsonLd={ld}>
   <Crumbs items={[{ label: 'Ratgeber', href: '/ratgeber/' }, { label: title }]} />
-  <article class="abschnitt-eng huelle">
-    <div class="seitenkopf" style="margin-bottom:var(--space-xl)">
-      <h1>{title}</h1>
-      <p class="leise klein" style="font-size:var(--text-sm)">Stand: {stand}</p>
+  <article class="huelle abschnitt-eng">
+    <div class="seitenkopf">
+      <h1 style="font-size:clamp(2.1rem,4.4vw,3.4rem);max-width:22ch">{title}</h1>
+      <p class="klein">Stand: {stand}</p>
     </div>
+    <figure class="artikel-bild">
+      <img src={`/bilder/${artikelBild[eintrag.id]}.jpg`} alt="" width="1800" height="770" />
+    </figure>
     <div class="prosa">
       <Content />
 
@@ -52,7 +56,7 @@ const ld = [
         )
       }
 
-      <p class="hinweis" style="margin-top:var(--space-2xl)">
+      <p class="hinweis" style="margin-top:2.5rem">
         Dieser Ratgeber ersetzt keine ärztliche Beratung. LED- und Rotlicht-Geräte für zu Hause sind
         Kosmetikgeräte und nicht zur Behandlung von Erkrankungen gedacht.
       </p>
@@ -61,13 +65,15 @@ const ld = [
 
   {
     passend.length > 0 && (
-      <section class="abschnitt-eng huelle">
-        <div class="kopfzeile" style="margin-bottom:var(--space-xl)">
+      <section class="huelle abschnitt-eng">
+        <div class="kopfzeile auftritt">
           <h2>Geräte zum Thema</h2>
         </div>
         <div class="produkt-raster">
-          {passend.map((p) => (
-            <ProductCard product={p} />
+          {passend.map((p, i) => (
+            <div class="auftritt" data-verz={String(i)}>
+              <ProductCard product={p} />
+            </div>
           ))}
         </div>
       </section>

@@ -1,143 +1,242 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import WaveScale from '../components/WaveScale.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Icon from '../components/Icon.astro';
 import { products } from '../data/products';
-import { site, euro } from '../data/site';
+import { site, euro, artikelBild } from '../data/site';
+import { faq } from '../data/faq';
 import { organizationLd } from '../lib/schema';
 
 const haupt = products[0];
-const artikel = (await getCollection('ratgeber'))
-  .filter((a) => ['led-maske-farben-bedeutung', 'led-maske-anwendung', 'guenstige-led-maske-oder-markengeraet'].includes(a.id));
-const wellen = (p: (typeof products)[number]) => (p.waves.length ? `${p.waves.join(', ')} nm` : 'Augenschutz');
+const alle = await getCollection('ratgeber');
+const artikel = ['led-maske-anwendung', 'led-maske-farben-bedeutung', 'led-maske-empfindliche-haut']
+  .map((slug) => alle.find((a) => a.id === slug))
+  .filter((a) => a !== undefined);
+const fragen = faq.slice(0, 5);
+
+const folien = [
+  {
+    bild: '/bilder/rotlicht-am-fenster.jpg',
+    marke: 'Rotlicht für zu Hause',
+    titel: 'Zehn Minuten rotes Licht am Abend.',
+    text: 'LED-Masken und Rotlicht-Geräte für deine Pflegeroutine. Aus der EU geliefert, ohne Zoll.',
+    knopf: { href: `/produkte/${haupt.slug}/`, text: 'LED-Maske ansehen' },
+    zweit: { href: '/produkte/', text: 'Alle Geräte' },
+  },
+  {
+    bild: '/bilder/gesicht-im-licht.jpg',
+    marke: 'Für Gesicht, Hals und Hände',
+    titel: 'Aufsetzen, zurücklehnen, fertig.',
+    text: 'Weiche Silikonmasken mit Timer. Drei- bis fünfmal die Woche, so empfehlen es die meisten Hersteller.',
+    knopf: { href: '/kollektion/led-masken/', text: 'LED-Masken entdecken' },
+    zweit: { href: '/ratgeber/led-maske-anwendung/', text: 'So wendest du sie an' },
+  },
+  {
+    bild: '/bilder/abendroutine-spiegel.jpg',
+    marke: 'Ehrlich beraten',
+    titel: 'Pflege ohne Wunderversprechen.',
+    text: 'Wir sagen dir, was ein Kosmetikgerät kann und was nicht. Den Rest erklärt unser Ratgeber.',
+    knopf: { href: '/ratgeber/', text: 'Zum Ratgeber' },
+    zweit: { href: '/ueber-uns/', text: 'Über uns' },
+  },
+];
 ---
 
 <Base
-  title={`${site.name}: LED-Masken und Rotlicht-Geräte ohne Wunderversprechen`}
-  description="LED-Masken und Rotlicht-Geräte für zu Hause. Wir schreiben an jedes Gerät, welches Licht es abgibt, und versprechen keine Wunder. Versand aus der EU."
+  title={`${site.name}: LED-Masken und Rotlicht-Geräte für zu Hause`}
+  description={site.description}
   jsonLd={organizationLd()}
 >
-  <section class="huelle hero">
-    <h1 class="plakat plakat-hero">
-      <span>Zehn Minuten.</span>
-      <span><span class="rot">Rotes</span> Licht.</span>
-    </h1>
-    <div class="hero-sims">
-      <p class="lead">LED-Masken und Rotlicht-Geräte, die nichts versprechen außer Licht.</p>
-      <div class="knoepfe">
-        <a class="knopf" href={`/produkte/${haupt.slug}/`}>LED-Maske für {euro(haupt.priceCents)} ansehen</a>
-        <a class="knopf knopf-leer" href="/produkte/">Alle Geräte</a>
+  <section class="hero" data-hero aria-roledescription="Bildwechsler">
+    {
+      folien.map((folie, i) => (
+        <div class:list={['hero-bild', { aktiv: i === 0 }]}>
+          <img src={folie.bild} alt="" width="1800" height="1200" fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? 'eager' : 'lazy'} />
+        </div>
+      ))
+    }
+    <div class="hero-text">
+      {
+        folien.map((folie, i) => (
+          <div class:list={['hero-folie', { aktiv: i === 0 }]}>
+            <span class="marke-klein">{folie.marke}</span>
+            {i === 0 ? <h1>{folie.titel}</h1> : <h2 style="font-size:clamp(2.4rem,5.2vw,4.4rem)">{folie.titel}</h2>}
+            <p>{folie.text}</p>
+            <div class="knoepfe">
+              <a class="knopf" href={folie.knopf.href}>{folie.knopf.text}</a>
+              <a class="knopf knopf-leer" style="color:var(--weiss);box-shadow:inset 0 0 0 1.5px var(--weiss)" href={folie.zweit.href}>{folie.zweit.text}</a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <div class="hero-punkte">
+      {folien.map((folie, i) => <button type="button" class:list={[{ aktiv: i === 0 }]} aria-label={`Bild ${i + 1}: ${folie.marke}`} />)}
+    </div>
+  </section>
+
+  <section class="huelle abschnitt-eng">
+    <div class="siegel">
+      <div class="auftritt">
+        <Icon name="lkw" />
+        <h3>Versand aus der EU</h3>
+        <p>In {site.shipping.deliveryText} bei dir, ab {euro(site.shipping.freeFromCents)} kostenlos</p>
+      </div>
+      <div class="auftritt" data-verz="1">
+        <Icon name="zurueck" />
+        <h3>14 Tage Rückgabe</h3>
+        <p>Widerruf ohne Angabe von Gründen</p>
+      </div>
+      <div class="auftritt" data-verz="2">
+        <Icon name="schloss" />
+        <h3>Sicher bezahlen</h3>
+        <p>Verschlüsselt über Stripe</p>
+      </div>
+      <div class="auftritt" data-verz="3">
+        <Icon name="auge" />
+        <h3>Klare Angaben</h3>
+        <p>Lichtfarben stehen an jedem Gerät</p>
       </div>
     </div>
   </section>
 
   <section class="huelle abschnitt">
-    <div class="welle">
-      <p class="plakat plakat-zahl" aria-hidden="true"><span>633 nm</span></p>
-      <div class="welle-text">
-        <h2>Das ist rotes Licht.</h2>
-        <p>
-          633 Nanometer. Bei uns steht an jedem Gerät, welches Licht es abgibt, damit du weißt, was
-          du kaufst.
-        </p>
-        <WaveScale waves={[415, 633, 830]} />
-        <p><a href="/ratgeber/led-maske-farben-bedeutung/">Was die Lichtfarben bedeuten</a></p>
+    <div class="fokus">
+      <div class="fokus-bild auftritt">
+        <img src={haupt.image} alt={haupt.title} width="1400" height="1400" loading="lazy" />
+        {haupt.symbolbild && <span class="galerie-hinweis">Symbolbild</span>}
+      </div>
+      <div class="fokus-text auftritt" data-verz="1">
+        <span class="marke-klein">Unser Liebling</span>
+        <h2>{haupt.title}</h2>
+        <p class="leise">{haupt.description[0]}</p>
+        <ul class="haken">
+          {haupt.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+        <p class="preis-gross">{euro(haupt.priceCents)}</p>
+        <div class="knoepfe">
+          <button class="knopf" type="button" data-in-den-korb={haupt.slug}>In den Warenkorb</button>
+          <a class="knopf knopf-leer" href={`/produkte/${haupt.slug}/`}>Mehr erfahren</a>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="huelle abschnitt-eng">
-    <div class="kopfzeile">
-      <h2>Die Geräte</h2>
-      <p>Sieben Stück. Mehr braucht es nicht.</p>
+    <div class="kopfzeile mitte auftritt">
+      <span class="marke-klein">Sieben Geräte, bewusst wenige</span>
+      <h2>Für deine Routine</h2>
     </div>
-    <ul class="liste">
-      {
-        products.map((p) => (
-          <li>
-            <a class="liste-zeile" href={`/produkte/${p.slug}/`}>
-              <span class="liste-name">{p.title}</span>
-              <span>{p.short}</span>
-              <span class="liste-wellen">{wellen(p)}</span>
-              <span class="liste-preis">{euro(p.priceCents)}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="band-rot">
-    <div class="huelle">
-      <p class="plakat plakat-credo">
-        <span>Keine Heilversprechen.</span>
-        <span>Keine Vorher-Nachher-Bilder.</span>
-        <span>Keine Wunder.</span>
-      </p>
-      <p>
-        Eine LED-Maske ist ein Kosmetikgerät. Was sie kann und wo die Forschung noch offen ist, steht
-        in unserem <a href="/ratgeber/">Ratgeber</a>.
-      </p>
+    <div class="produkt-raster">
+      {products.map((p, i) => <div class="auftritt" data-verz={String(i % 4)}><ProductCard product={p} /></div>)}
     </div>
   </section>
 
   <section class="huelle abschnitt">
-    <div class="kopfzeile">
-      <h2>So läuft es ab</h2>
-      <p>Drei- bis fünfmal die Woche, so empfehlen es die meisten Hersteller.</p>
+    <div class="licht auftritt" data-licht data-farbe="rot">
+      <div class="licht-innen">
+        <span class="marke-klein" style="background:rgb(255 255 255 / .14);color:var(--weiss)">Probier es aus</span>
+        <h2>Was bedeuten die Lichtfarben?</h2>
+        <div class="licht-wahl" role="tablist" aria-label="Lichtfarbe wählen">
+          <button type="button" role="tab" data-farbe-wahl="rot" aria-selected="true">Rot</button>
+          <button type="button" role="tab" data-farbe-wahl="nir" aria-selected="false">Nahinfrarot</button>
+          <button type="button" role="tab" data-farbe-wahl="blau" aria-selected="false">Blau</button>
+        </div>
+        <div class="licht-text" data-farbe-inhalt="rot">
+          <p class="licht-zahl">633<small>Nanometer</small></p>
+          <p>Der Klassiker und in fast jeder Maske dabei. Gut sichtbar, angenehm warm im Ton, für den ruhigen Moment am Abend.</p>
+        </div>
+        <div class="licht-text" data-farbe-inhalt="nir" hidden>
+          <p class="licht-zahl">830<small>Nanometer</small></p>
+          <p>Liegt außerhalb dessen, was das Auge sieht. Die Maske wirkt fast dunkel, obwohl sie an ist. Meist zusammen mit Rot geschaltet.</p>
+        </div>
+        <div class="licht-text" data-farbe-inhalt="blau" hidden>
+          <p class="licht-zahl">415<small>Nanometer</small></p>
+          <p>Das kürzeste der drei. Hersteller sehen es für fettige, zu Unreinheiten neigende Haut vor. Hier ist Augenschutz besonders wichtig.</p>
+        </div>
+        <p><a href="/ratgeber/led-maske-farben-bedeutung/">Mehr über die Lichtfarben</a></p>
+      </div>
     </div>
-    <ol class="protokoll">
-      <li>
+  </section>
+
+  <section class="huelle abschnitt-eng">
+    <div class="kopfzeile auftritt">
+      <span class="marke-klein">In drei Schritten</span>
+      <h2>So sieht dein Abend aus</h2>
+    </div>
+    <ol class="ablauf">
+      <li class="auftritt">
+        <figure><img src="/bilder/serum-auftragen.jpg" alt="" width="1400" height="933" loading="lazy" /></figure>
         <h3>Reinigen</h3>
         <p>Gesicht waschen und abtrocknen. Make-up und Sonnencreme müssen runter.</p>
       </li>
-      <li>
+      <li class="auftritt" data-verz="1">
+        <figure><img src="/bilder/gesicht-im-licht.jpg" alt="" width="1400" height="933" loading="lazy" /></figure>
         <h3>Aufsetzen</h3>
-        <p>Maske anlegen, Augenschutz nutzen, Programm wählen. Der Timer schaltet ab.</p>
+        <p>Maske anlegen, Augenschutz nutzen, Programm wählen. Der Timer schaltet von selbst ab.</p>
       </li>
-      <li>
+      <li class="auftritt" data-verz="2">
+        <figure><img src="/bilder/creme-textur.jpg" alt="" width="1400" height="1050" loading="lazy" /></figure>
         <h3>Pflegen</h3>
-        <p>Danach Serum oder Creme auftragen, wie du es gewohnt bist.</p>
+        <p>Danach Serum oder Creme auftragen, so wie du es gewohnt bist.</p>
       </li>
     </ol>
   </section>
 
-  <section class="huelle abschnitt-eng">
-    <div class="kopfzeile">
-      <h2>Erst lesen, dann kaufen</h2>
-      <p><a href="/ratgeber/">Alle Ratgeber</a></p>
+  <section class="huelle abschnitt">
+    <div class="ehrlich auftritt">
+      <img src="/bilder/haut-nah.jpg" alt="" width="1200" height="1500" loading="lazy" />
+      <div class="ehrlich-text">
+        <span class="marke-klein">Was wir nicht versprechen</span>
+        <ul>
+          <li>Keine Heilversprechen.</li>
+          <li>Keine Vorher-Nachher-Bilder.</li>
+          <li>Keine Wunder über Nacht.</li>
+        </ul>
+        <p class="leise">
+          Eine LED-Maske ist ein Kosmetikgerät für deine Pflege. Was sie kann und wo die Forschung
+          noch offen ist, liest du bei uns nach, bevor du kaufst.
+        </p>
+        <a class="knopf knopf-leer" href="/ratgeber/">Zum Ratgeber</a>
+      </div>
     </div>
-    <ul class="reihen">
+  </section>
+
+  <section class="huelle abschnitt-eng">
+    <div class="kopfzeile auftritt">
+      <span class="marke-klein">Ratgeber</span>
+      <h2>Gut informiert kaufen</h2>
+    </div>
+    <div class="ratgeber-liste">
       {
-        artikel.map((a) => (
-          <li>
-            <a href={`/ratgeber/${a.id}/`}>
-              <h3>{a.data.title}</h3>
-              <p>{a.data.description}</p>
-            </a>
-          </li>
+        artikel.map((a, i) => (
+          <a class="ratgeber-karte auftritt" data-verz={String(i)} href={`/ratgeber/${a.id}/`}>
+            <figure>
+              <img src={`/bilder/${artikelBild[a.id]}.jpg`} alt="" width="900" height="600" loading="lazy" />
+            </figure>
+            <h3>{a.data.title}</h3>
+            <p>{a.data.description}</p>
+            <span class="weiter">Weiterlesen</span>
+          </a>
         ))
       }
-    </ul>
+    </div>
   </section>
 
   <section class="huelle abschnitt">
-    <div class="fakten">
-      <div>
-        <h3>Aus der EU</h3>
-        <p>
-          Lieferung in {site.shipping.deliveryText}, ohne Zoll. Ab {euro(site.shipping.freeFromCents)} ohne
-          Versandkosten.
-        </p>
-      </div>
-      <div>
-        <h3>14 Tage zurück</h3>
-        <p>Widerruf innerhalb von 14 Tagen nach Erhalt, ohne Angabe von Gründen.</p>
-      </div>
-      <div>
-        <h3>Bezahlen über Stripe</h3>
-        <p>Verschlüsselt. Wir sehen keine Kartendaten.</p>
-      </div>
+    <div class="kopfzeile mitte auftritt">
+      <h2>Häufige Fragen</h2>
+    </div>
+    <div class="fragen auftritt" style="max-width:46rem;margin-inline:auto">
+      {
+        fragen.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
     </div>
   </section>
 </Base>

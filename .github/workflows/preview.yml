@@ -6,7 +6,7 @@ name: Preview
 
 on:
   push:
-    branches: [main]
+    branches: [main, preview]
   workflow_dispatch:
 
 permissions:

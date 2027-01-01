@@ -3,7 +3,7 @@ title: "Rotlicht-Panel oder Maske: was passt zu dir"
 description: "Rotlicht-Panel oder Maske: die Unterschiede bei Fläche, Abstand, Komfort und Augenschutz und eine einfache Entscheidungshilfe für deine Pflegeroutine."
 date: 2027-01-01
 keyword: "rotlicht panel oder maske"
-produkte: ["rotlicht-panel-tisch", "led-gesichtsmaske-silikon", "led-schutzbrille"]
+produkte: ["rotlicht-lampe-standfuss", "led-gesichtsmaske-silikon", "led-schutzbrille"]
 faq:
   - q: "Ist ein Rotlicht-Panel stärker als eine LED-Maske?"
     a: "Panels haben oft mehr Lichtleistung, stehen aber in einigem Abstand, während eine Maske direkt aufliegt. Beides lässt sich nicht einfach vergleichen. Entscheidend ist, was du nach Anleitung regelmäßig nutzt."
@@ -56,7 +56,7 @@ Ein Panel ist die flexiblere Lichtquelle.
 - Du magst nichts im Gesicht tragen.
 - Du hast einen festen Platz, etwa am Schreibtisch oder Schminktisch, und sitzt dort ohnehin regelmäßig.
 
-Ein [Rotlicht-Panel für den Tisch](/produkte/rotlicht-panel-tisch/) ist dafür ein handliches Format: groß genug für Gesicht und Dekolleté, klein genug, um nicht den ganzen Raum zu bestimmen.
+Ein [Rotlicht-Lampe mit Standfuß](/produkte/rotlicht-lampe-standfuss/) ist dafür ein handliches Format: groß genug für Gesicht und Dekolleté, klein genug, um nicht den ganzen Raum zu bestimmen.
 
 Die Grenzen: Du musst für die Dauer der Sitzung im richtigen Abstand bleiben. Der Abstand ist beim Panel entscheidend, weil die Lichtmenge mit der Entfernung deutlich abnimmt. Wer ständig hin und her rückt, bekommt eine sehr ungleichmäßige Anwendung. Außerdem scheint das Licht direkt von vorn ins Gesicht, eine Schutzbrille ist hier keine Nebensache.
 

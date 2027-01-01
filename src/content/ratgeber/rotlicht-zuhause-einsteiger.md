@@ -3,7 +3,7 @@ title: "Rotlicht zuhause: Einstieg für Anfänger"
 description: "Rotlicht zuhause für Einsteiger: welche Geräte es gibt, wie eine einfache Routine aussieht, realistische Erwartungen und die wichtigsten Sicherheitsregeln."
 date: 2027-01-01
 keyword: "rotlicht zuhause"
-produkte: ["rotlicht-handgeraet", "led-gesichtsmaske-silikon", "rotlicht-panel-tisch"]
+produkte: ["rotlicht-handgeraet", "led-gesichtsmaske-silikon", "rotlicht-lampe-standfuss"]
 faq:
   - q: "Ist Rotlichttherapie zuhause dasselbe wie im Studio oder in der Praxis?"
     a: "Nein. Geräte für zuhause sind in der Regel Kosmetikgeräte mit geringerer Leistung. Sie sind für die Pflegeroutine gedacht und ersetzen keine ärztliche Behandlung."

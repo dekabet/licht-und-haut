@@ -10,6 +10,9 @@ interface Props {
 const { product, heading: Heading = 'h3' } = Astro.props;
 const farbe = (nm: number) => (nm < 500 ? 'blau' : nm < 720 ? 'rot' : 'nir');
 const name = (nm: number) => (nm < 500 ? 'Blau' : nm < 720 ? 'Rot' : 'Nahinfrarot');
+// One dot per light colour, even when a device has two wavelengths of the same colour.
+const farben = [...new Set(product.waves.map(farbe))];
+const namen = [...new Set(product.waves.map(name))];
 ---
 
 <article class="produkt-karte">
@@ -21,13 +24,13 @@ const name = (nm: number) => (nm < 500 ? 'Blau' : nm < 720 ? 'Rot' : 'Nahinfraro
           src={product.image}
           alt={product.title}
           width="800"
-          height="1000"
+          height="800"
           loading="lazy"
           style={product.imagePos ? `object-position:${product.imagePos}` : undefined}
         />
       )
     }
-    {product.image2 && <img class="bild-zweites" src={product.image2} alt="" width="800" height="1000" loading="lazy" />}
+    {product.image2 && <img class="bild-zweites" src={product.image2} alt="" width="800" height="800" loading="lazy" />}
     <button class="schnell" type="button" data-in-den-korb={product.slug}>In den Warenkorb</button>
   </div>
   <Heading><a class="titel" href={`/produkte/${product.slug}/`}>{product.title}</a></Heading>
@@ -35,8 +38,8 @@ const name = (nm: number) => (nm < 500 ? 'Blau' : nm < 720 ? 'Rot' : 'Nahinfraro
   {
     product.waves.length > 0 && (
       <p class="wellen-punkte">
-        {product.waves.map((nm) => <i class={`punkt-${farbe(nm)}`} />)}
-        <span>{product.waves.map(name).join(', ')}</span>
+        {farben.map((f) => <i class={`punkt-${f}`} />)}
+        <span>{namen.join(', ')}</span>
       </p>
     )
   }

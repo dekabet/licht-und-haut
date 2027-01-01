@@ -65,11 +65,11 @@ export function euro(cents: number): string {
   return (cents / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 }
 
-// Photo credits. All pictures are from Unsplash under the Unsplash License
-// (free to use, also commercially). They are stand-ins until real product photos exist.
+// Photo credits for the mood pictures in /public/bilder: Unsplash, under the Unsplash
+// License (free to use, also commercially). Product pictures in /public/produkte come
+// from the suppliers' AliExpress listings.
 export const fotos = [
   'Nico Wagemans',
-  'Andreas Conrad FrontRowSociety',
   'Fleur Kaan',
   'Christian Agbede',
   'Mohamed hamdi',
@@ -86,10 +86,10 @@ export const fotos = [
 export const artikelBild: Record<string, string> = {
   'led-maske-farben-bedeutung': 'hand-im-rotlicht',
   'led-maske-anwendung': 'abendroutine-spiegel',
-  'guenstige-led-maske-oder-markengeraet': 'led-maske-rot',
+  'guenstige-led-maske-oder-markengeraet': 'creme-weiss',
   'led-maske-wellenlaenge': 'rotlicht-panel',
   'led-maske-empfindliche-haut': 'haut-nah',
   'rotlicht-panel-oder-maske': 'rotlicht-am-fenster',
-  'led-maske-kaufen-checkliste': 'led-maske-gesicht-hals',
+  'led-maske-kaufen-checkliste': 'serum-auftragen',
   'rotlicht-zuhause-einsteiger': 'gesicht-im-licht',
 };

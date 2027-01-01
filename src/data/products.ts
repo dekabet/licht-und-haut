@@ -2,15 +2,13 @@
 // prices charged at checkout (functions/api/checkout.ts imports it), so a price can
 // never be changed from the browser.
 //
+// Every product is tied to one AliExpress listing (supplierUrl). Photos, lights and
+// technical data come from that listing, checked on 01.01.2027. "laut Anbieter"
+// marks figures taken from the seller's listing and not measured by us.
 // Before launch, for every product:
-//   supplierUrl   link to the AliExpress listing (EU warehouse) you order from
-//   supplierCents what that listing costs including shipping, in cents
-//   image         replace the stand-in photo with a real product photo in
-//                 /public/produkte/ and delete the line `symbolbild: true`
-//   specs         replace every `null` with the value from the listing; rows that
-//                 are still null are not shown on the page
-
-export type Art = 'mask' | 'maskneck' | 'neck' | 'wand' | 'panel' | 'hand' | 'glasses';
+//   - order a sample and confirm the data, the plug and the CE mark
+//   - confirm where the listing ships from and how long delivery takes
+//   - fill every `null` in specs (rows that are still null are not shown)
 
 export interface Product {
   slug: string;
@@ -18,18 +16,17 @@ export interface Product {
   short: string;
   priceCents: number;
   collection: 'led-masken' | 'rotlicht-geraete' | 'zubehoer';
-  art: Art;
   /** Main picture, shown on cards and first on the product page. */
   image?: string;
   /** Where to crop the picture, as a CSS object-position value. */
   imagePos?: string;
-  /** Second picture for the product page (mood or detail). */
+  /** Second picture for the product page. */
   image2?: string;
   /** True while the picture is a stand-in and not a photo of the actual product. */
   symbolbild?: boolean;
   /** Small label on the card, for example "Set". */
   badge?: string;
-  /** Wavelengths in nanometres the device emits, shown on the wavelength scale. */
+  /** Wavelengths in nanometres the device emits according to the listing. */
   waves: number[];
   highlights: string[];
   description: string[];
@@ -37,7 +34,9 @@ export interface Product {
   specs: [label: string, value: string | null][];
   included: string[];
   articles: string[];
+  /** AliExpress listing this product is ordered from. */
   supplierUrl: string;
+  /** Listing price in cents on the day it was checked, including shipping to Germany. */
   supplierCents: number | null;
 }
 
@@ -50,248 +49,234 @@ const maskSteps = [
 export const products: Product[] = [
   {
     slug: 'led-gesichtsmaske-silikon',
-    image: '/bilder/led-maske-rot.jpg',
-    image2: '/bilder/gesicht-im-licht.jpg',
-    symbolbild: true,
+    image: '/produkte/led-gesichtsmaske-silikon-1.jpg',
+    image2: '/produkte/led-gesichtsmaske-silikon-2.jpg',
     badge: 'Unser Liebling',
     title: 'LED-Gesichtsmaske aus Silikon',
-    short: 'Weiche Maske mit Rot, Nahinfrarot und Blau. Kabellos, mit Timer.',
+    short: 'Weiche Maske mit sieben Lichtfarben und Nahinfrarot. Wiederaufladbar, mit Steuereinheit.',
     priceCents: 9900,
     collection: 'led-masken',
-    art: 'mask',
-    waves: [415, 633, 830],
+    waves: [440, 630, 850],
     highlights: [
-      'Drei Lichtfarben: Rot, Nahinfrarot und Blau',
+      'Sieben Lichtfarben von Blau bis Rot, dazu Nahinfrarot',
       'Flexibles Silikon, das sich dem Gesicht anpasst',
-      'Kabellos mit Timer, du kannst dich dabei frei bewegen',
+      'Wiederaufladbar, mit Steuereinheit am Kabel',
     ],
     description: [
-      'Die Maske liegt weich auf dem Gesicht und wird mit einem Band am Hinterkopf gehalten. Du wählst eine Lichtfarbe, der Timer schaltet nach dem Programm von selbst ab.',
+      'Die Maske liegt weich auf dem Gesicht und wird mit Bändern am Hinterkopf gehalten. An der Steuereinheit wählst du Lichtfarbe und Dauer.',
       'Sie ist ein Kosmetikgerät für deine Pflegeroutine: ein fester Moment am Abend, nach der Reinigung und vor Serum oder Creme. Sie ist kein Medizinprodukt und ersetzt keine ärztliche Behandlung.',
     ],
     steps: maskSteps,
     specs: [
-      ['Lichtfarben', 'Rot, Nahinfrarot, Blau'],
+      ['Lichtfarben', 'Sieben Farben und Nahinfrarot'],
+      ['Wellenlängen', '440 bis 630 nm und 850 nm (laut Anbieter)'],
+      ['Anzahl LEDs', '240 (laut Anbieter)'],
       ['Material', 'Silikon'],
-      ['Anzahl LEDs', null],
-      ['Wellenlängen', null],
+      ['Stromversorgung', 'Wiederaufladbar'],
       ['Akkulaufzeit', null],
-      ['Ladeanschluss', null],
       ['Gewicht', null],
     ],
-    included: ['LED-Maske', 'Steuereinheit mit Akku', 'Halteband', 'Ladekabel', 'Anleitung'],
+    included: ['LED-Maske', 'Steuereinheit', 'Haltebänder', 'Ladekabel', 'Anleitung'],
     articles: ['led-maske-farben-bedeutung', 'led-maske-anwendung'],
-    supplierUrl: '',
-    supplierCents: null,
+    supplierUrl: 'https://de.aliexpress.com/item/1005010225381336.html',
+    supplierCents: 5769,
   },
   {
     slug: 'led-maske-gesicht-hals',
-    image: '/bilder/led-maske-gesicht-hals.jpg',
-    image2: '/bilder/haut-nah.jpg',
-    symbolbild: true,
+    image: '/produkte/led-maske-gesicht-hals-1.jpg',
+    image2: '/produkte/led-maske-gesicht-hals-2.jpg',
     badge: 'Gesicht + Hals',
     title: 'LED-Maske für Gesicht und Hals',
-    short: 'Maske mit Halsteil, für Gesicht, Hals und Dekolleté in einer Anwendung.',
+    short: 'Silikonmaske mit eigenem Halsteil. Sieben Lichtfarben und Nahinfrarot.',
     priceCents: 12900,
     collection: 'led-masken',
-    art: 'maskneck',
-    waves: [415, 633, 830],
+    waves: [450, 625, 850],
     highlights: [
-      'Gesicht und Hals in einem Durchgang',
-      'Halsteil lässt sich abnehmen',
-      'Drei Lichtfarben und Timer',
+      'Gesichtsmaske und Halsteil im Set',
+      'Sieben Lichtfarben, dazu Nahinfrarot',
+      'Augenschutz und verstellbare Bänder liegen bei',
     ],
     description: [
-      'Zur Gesichtsmaske gehört ein Halsteil, das du mit wenigen Handgriffen ansetzt. So deckst du Gesicht, Hals und den oberen Teil des Dekolletés in derselben Zeit ab.',
+      'Zum Set gehören eine Gesichtsmaske und ein Halsteil, die du zusammen oder einzeln trägst. So deckst du Gesicht und Hals in derselben Zeit ab.',
       'Das Set passt zu dir, wenn du den Hals in deiner Pflege genauso ernst nimmst wie das Gesicht. Es ist ein Kosmetikgerät und kein Medizinprodukt.',
     ],
     steps: maskSteps,
     specs: [
-      ['Lichtfarben', 'Rot, Nahinfrarot, Blau'],
+      ['Lichtfarben', 'Sieben Farben und Nahinfrarot'],
+      ['Wellenlängen', 'Blau 440 bis 465 nm, Rot 620 bis 630 nm, Nahinfrarot 850 nm (laut Anbieter)'],
+      ['Anzahl LEDs', '60 im Gesichtsteil, 60 im Halsteil (laut Anbieter)'],
       ['Material', 'Silikon'],
-      ['Anzahl LEDs', null],
-      ['Wellenlängen', null],
       ['Akkulaufzeit', null],
-      ['Ladeanschluss', null],
       ['Gewicht', null],
     ],
-    included: ['LED-Maske', 'Halsteil', 'Steuereinheit mit Akku', 'Haltebänder', 'Ladekabel', 'Anleitung'],
+    included: ['LED-Maske', 'Halsteil', 'Steuereinheit', 'Haltebänder', 'Augenschutz', 'Ladekabel', 'Beutel'],
     articles: ['led-maske-kaufen-checkliste', 'led-maske-anwendung'],
-    supplierUrl: '',
-    supplierCents: null,
+    supplierUrl: 'https://de.aliexpress.com/item/1005007878938368.html',
+    supplierCents: 6999,
   },
   {
-    slug: 'led-handmaske',
-    image: '/bilder/haende-pflege.jpg',
-    image2: '/bilder/creme-textur.jpg',
-    symbolbild: true,
-    title: 'LED-Handmaske',
-    short: 'Handschuhform mit roten und nahinfraroten LEDs für die Handrücken.',
+    slug: 'rotlicht-handschuh',
+    image: '/produkte/rotlicht-handschuh-1.jpg',
+    image2: '/produkte/rotlicht-handschuh-2.jpg',
+    title: 'Rotlicht-Handschuh',
+    short: 'Weiche Hülle für die Hand mit rotem und nahinfrarotem Licht, innen und außen.',
     priceCents: 5900,
     collection: 'led-masken',
-    art: 'hand',
-    waves: [633, 830],
+    waves: [],
     highlights: [
-      'Für den Handrücken, der im Alltag viel Licht und Wetter abbekommt',
+      'Rotes und nahinfrarotes Licht auf beiden Seiten der Hand',
+      'Weiches Material, einfach überziehen',
       'Eine Hand nach der anderen, die andere bleibt frei',
-      'Rot und Nahinfrarot',
     ],
     description: [
-      'Die Handmaske schiebst du wie einen offenen Handschuh über die Hand. Die LEDs sitzen über dem Handrücken.',
-      'Sie ergänzt die Gesichtsmaske, wenn du deine Hände in die Pflegeroutine einbeziehen willst. Kosmetikgerät, kein Medizinprodukt.',
+      'Den Handschuh ziehst du wie einen Fäustling über die Hand. Die LEDs sitzen innen auf beiden Seiten.',
+      'Er ergänzt die Gesichtsmaske, wenn du deine Hände in die Pflegeroutine einbeziehen willst. Kosmetikgerät, kein Medizinprodukt.',
     ],
-    steps: [
-      'Hände waschen und abtrocknen.',
-      'Handmaske überziehen und das Programm starten.',
-      'Danach Handcreme auftragen.',
-    ],
+    steps: ['Hände waschen und abtrocknen.', 'Handschuh überziehen und einschalten.', 'Danach Handcreme auftragen.'],
     specs: [
-      ['Lichtfarben', 'Rot, Nahinfrarot'],
-      ['Material', 'Silikon'],
-      ['Anzahl LEDs', null],
+      ['Lichtfarben', 'Rot und Nahinfrarot (laut Anbieter)'],
       ['Wellenlängen', null],
-      ['Stromversorgung', null],
+      ['Anzahl LEDs', null],
+      ['Stromversorgung', 'Netzteil mit Kabelschalter'],
     ],
-    included: ['LED-Handmaske', 'Steuereinheit', 'Ladekabel', 'Anleitung'],
+    included: ['Rotlicht-Handschuh', 'Netzteil', 'Kabel mit Schalter'],
     articles: ['led-maske-wellenlaenge', 'led-maske-anwendung'],
-    supplierUrl: '',
-    supplierCents: null,
+    supplierUrl: 'https://de.aliexpress.com/item/1005007744943008.html',
+    supplierCents: 4519,
   },
   {
     slug: 'rotlicht-handgeraet',
-    image: '/bilder/rotlicht-geraet-am-arm.jpg',
-    image2: '/bilder/serum-auftragen.jpg',
-    symbolbild: true,
+    image: '/produkte/rotlicht-handgeraet-1.jpg',
+    image2: '/produkte/rotlicht-handgeraet-2.jpg',
     badge: 'Zum Einstieg',
     title: 'Rotlicht-Handgerät',
-    short: 'Kleines Gerät für einzelne Partien wie Stirn, Wangen oder Kinn.',
+    short: 'Kleines Gerät aus Edelstahl für einzelne Partien, mit Timer, Etui und Schutzbrille.',
     priceCents: 4900,
     collection: 'rotlicht-geraete',
-    art: 'wand',
-    waves: [633, 830],
-    highlights: ['Gezielt für einzelne Stellen', 'Passt in jede Kulturtasche', 'Rot und Nahinfrarot'],
+    waves: [460, 630, 660, 850, 900],
+    highlights: [
+      'Fünf LEDs mit Blau, Rot und Nahinfrarot',
+      'Schaltet nach fünf Minuten von selbst ab',
+      'Mit Etui und Schutzbrille',
+    ],
     description: [
-      'Das Handgerät führst du langsam über die Stelle, die du pflegen möchtest, oder hältst es für einige Minuten ruhig darauf.',
+      'Das Handgerät hältst du für einige Minuten nah an die Stelle, die du pflegen möchtest. Der Timer schaltet es nach fünf Minuten ab.',
       'Es ist der einfachste Einstieg, wenn du Rotlicht ausprobieren willst, ohne gleich eine Maske zu kaufen. Kosmetikgerät, kein Medizinprodukt.',
     ],
     steps: [
       'Haut reinigen und abtrocknen.',
-      'Gerät einschalten und nah an die Haut halten, nicht in das Licht blicken.',
-      'Nach einigen Minuten zur nächsten Stelle wechseln, danach Pflege auftragen.',
+      'Schutzbrille aufsetzen, Gerät einschalten und nah an die Haut halten.',
+      'Nach fünf Minuten zur nächsten Stelle wechseln, danach Pflege auftragen.',
     ],
     specs: [
-      ['Lichtfarben', 'Rot, Nahinfrarot'],
-      ['Anzahl LEDs', null],
-      ['Wellenlängen', null],
-      ['Akkulaufzeit', null],
+      ['Lichtfarben', 'Blau, Rot, Nahinfrarot'],
+      ['Wellenlängen', '460, 630, 660, 850 und 900 nm (laut Anbieter)'],
+      ['Anzahl LEDs', '5 (laut Anbieter)'],
+      ['Material', 'Edelstahl (laut Anbieter)'],
+      ['Gewicht', '200 g (laut Anbieter)'],
+      ['Timer', '5 Minuten'],
       ['Ladeanschluss', null],
     ],
-    included: ['Rotlicht-Handgerät', 'Ladekabel', 'Anleitung'],
+    included: ['Rotlicht-Handgerät', 'Etui', 'Schutzbrille', 'Ladekabel'],
     articles: ['rotlicht-zuhause-einsteiger', 'rotlicht-panel-oder-maske'],
-    supplierUrl: '',
-    supplierCents: null,
+    supplierUrl: 'https://de.aliexpress.com/item/1005013760573264.html',
+    supplierCents: 3659,
   },
   {
-    slug: 'rotlicht-panel-tisch',
-    image: '/bilder/rotlicht-panel.jpg',
-    image2: '/bilder/rotlicht-am-fenster.jpg',
-    symbolbild: true,
-    title: 'Rotlicht-Panel für den Tisch',
-    short: 'Standgerät für größere Flächen: Gesicht, Dekolleté, Schultern oder Beine.',
+    slug: 'rotlicht-lampe-standfuss',
+    image: '/produkte/rotlicht-lampe-standfuss-1.jpg',
+    image2: '/produkte/rotlicht-lampe-standfuss-2.jpg',
+    title: 'Rotlicht-Lampe mit Standfuß',
+    short: 'Panel auf höhenverstellbarem Standfuß für größere Flächen, mit Timer und Fernbedienung am Kabel.',
     priceCents: 11900,
     collection: 'rotlicht-geraete',
-    art: 'panel',
     waves: [660, 850],
     highlights: [
       'Größere Fläche als jede Maske',
-      'Steht auf dem Tisch, du sitzt davor',
-      'Rot und Nahinfrarot, einzeln oder zusammen schaltbar',
+      'Höhe und Neigung lassen sich einstellen',
+      'Rot und Nahinfrarot, fünf Helligkeitsstufen und Timer',
     ],
     description: [
-      'Das Panel stellst du auf Tisch oder Kommode und setzt dich in dem Abstand davor, den der Hersteller angibt. Es leuchtet eine deutlich größere Fläche aus als eine Maske.',
-      'Es passt, wenn du Rotlicht nicht nur im Gesicht nutzen möchtest. Trage dabei die beiliegende Schutzbrille. Kosmetikgerät, kein Medizinprodukt.',
+      'Die Lampe steht auf einem Standfuß neben Sofa, Bett oder Yogamatte. Du stellst Höhe und Neigung ein und setzt oder legst dich in dem Abstand davor, den der Hersteller angibt.',
+      'Sie passt, wenn du Rotlicht nicht nur im Gesicht nutzen möchtest. Trage dabei einen Augenschutz. Kosmetikgerät, kein Medizinprodukt.',
     ],
     steps: [
-      'Panel standsicher aufstellen und Schutzbrille aufsetzen.',
-      'Im empfohlenen Abstand davor setzen und den Timer starten.',
+      'Lampe standsicher aufstellen und Augenschutz aufsetzen.',
+      'Höhe und Neigung einstellen, Helligkeit und Timer wählen.',
       'Nach der Anwendung das Gerät abkühlen lassen.',
     ],
     specs: [
       ['Lichtfarben', 'Rot, Nahinfrarot'],
-      ['Anzahl LEDs', null],
-      ['Wellenlängen', null],
-      ['Leistungsaufnahme', null],
+      ['Wellenlängen', '660 und 850 nm (laut Anbieter)'],
+      ['Anzahl LEDs', '126 (laut Anbieter)'],
+      ['Helligkeit', '5 Stufen'],
+      ['Timer', 'Ja, mit automatischer Abschaltung'],
       ['Maße', null],
-      ['Stromversorgung', 'Netzteil mit EU-Stecker'],
+      ['Stromversorgung', null],
     ],
-    included: ['Rotlicht-Panel', 'Standfuß', 'Netzkabel', 'Schutzbrille', 'Anleitung'],
+    included: ['Rotlicht-Panel', 'Standfuß mit Stange', 'Kabel mit Bedienteil', 'Schlafmaske als Augenschutz'],
     articles: ['rotlicht-panel-oder-maske', 'rotlicht-zuhause-einsteiger'],
-    supplierUrl: '',
-    supplierCents: null,
+    supplierUrl: 'https://de.aliexpress.com/item/1005012393185707.html',
+    supplierCents: 4779,
   },
   {
-    slug: 'led-hals-dekollete-aufsatz',
-    image: '/bilder/portrait-abendlicht.jpg',
-    imagePos: '50% 35%',
-    image2: '/bilder/led-maske-gesicht-hals.jpg',
-    symbolbild: true,
-    title: 'LED-Aufsatz für Hals und Dekolleté',
-    short: 'Eigenes Teil für Hals und Dekolleté, wenn du schon eine Gesichtsmaske hast.',
+    slug: 'led-halsgeraet',
+    image: '/produkte/led-halsgeraet-1.jpg',
+    title: 'LED-Gerät für den Hals',
+    short: 'Leichtes Gerät, das am Hals anliegt. Sieben Lichtfarben, kabellos.',
     priceCents: 6900,
     collection: 'zubehoer',
-    art: 'neck',
-    waves: [633, 830],
+    waves: [],
     highlights: [
-      'Liegt wie ein Latz auf Hals und Dekolleté',
-      'Eigene Steuereinheit, unabhängig von der Maske nutzbar',
-      'Rot und Nahinfrarot',
+      'Liegt vorn am Hals an und lässt die Hände frei',
+      'Sieben Lichtfarben, Stärke einstellbar',
+      'Kabellos, lädt über USB-C',
     ],
     description: [
-      'Der Aufsatz wird im Nacken geschlossen und liegt flach auf Hals und Dekolleté auf.',
-      'Er ist die passende Ergänzung zur Gesichtsmaske aus Silikon. Kosmetikgerät, kein Medizinprodukt.',
+      'Das Gerät legst du vorn um den Hals. Du wählst eine Lichtfarbe und die Stärke, der Timer schaltet es ab.',
+      'Es ist die passende Ergänzung zur Gesichtsmaske, wenn du den Hals einzeln pflegen möchtest. Kosmetikgerät, kein Medizinprodukt.',
     ],
     steps: [
-      'Hals und Dekolleté reinigen und abtrocknen.',
-      'Aufsatz anlegen, im Nacken schließen und das Programm starten.',
+      'Hals reinigen und abtrocknen.',
+      'Gerät anlegen, Lichtfarbe wählen und starten.',
       'Danach Pflege auftragen.',
     ],
     specs: [
-      ['Lichtfarben', 'Rot, Nahinfrarot'],
-      ['Material', 'Silikon'],
-      ['Anzahl LEDs', null],
+      ['Lichtfarben', 'Sieben Farben'],
       ['Wellenlängen', null],
-      ['Stromversorgung', null],
+      ['Akku', '400 mAh (laut Anbieter)'],
+      ['Ladezeit', 'etwa 2 Stunden (laut Anbieter)'],
+      ['Laufzeit', '2 bis 3 Stunden (laut Anbieter)'],
+      ['Ladeanschluss', 'USB-C'],
     ],
-    included: ['LED-Aufsatz', 'Steuereinheit', 'Ladekabel', 'Anleitung'],
+    included: ['LED-Gerät für den Hals', 'Ladekabel', 'Anleitung'],
     articles: ['led-maske-kaufen-checkliste', 'led-maske-farben-bedeutung'],
-    supplierUrl: '',
-    supplierCents: null,
+    supplierUrl: 'https://de.aliexpress.com/item/1005009984512827.html',
+    supplierCents: 2639,
   },
   {
     slug: 'led-schutzbrille',
-    image: '/bilder/hand-im-rotlicht.jpg',
-    image2: '/bilder/rotlicht-panel.jpg',
-    symbolbild: true,
+    image: '/produkte/led-schutzbrille-1.jpg',
+    image2: '/produkte/led-schutzbrille-2.jpg',
     title: 'Schutzbrille für LED-Anwendungen',
-    short: 'Lichtdichter Augenschutz für Maske, Handgerät und Panel.',
+    short: 'Lichtdichter Augenschutz mit verstellbarem Band für Maske, Handgerät und Lampe.',
     priceCents: 990,
     collection: 'zubehoer',
-    art: 'glasses',
     waves: [],
-    highlights: ['Schirmt die Augen bei hellen LEDs ab', 'Verstellbares Band', 'Passt unter die meisten Masken'],
+    highlights: ['Schirmt die Augen bei hellen LEDs ab', 'Verstellbares Band', 'Klein genug für unter die Maske'],
     description: [
-      'Helle LEDs direkt vor den Augen sind unangenehm. Die Schutzbrille liegt eng an und lässt kaum Licht durch.',
+      'Helle LEDs direkt vor den Augen sind unangenehm. Die Augenschalen liegen eng an und lassen kaum Licht durch.',
       'Sinnvoll als Ersatz oder für eine zweite Person im Haushalt.',
     ],
     steps: ['Brille aufsetzen und Band anpassen.', 'Gerät erst danach einschalten.'],
     specs: [
-      ['Material', null],
       ['Band', 'Verstellbar'],
+      ['Material', null],
     ],
     included: ['Schutzbrille'],
     articles: ['led-maske-empfindliche-haut', 'led-maske-anwendung'],
-    supplierUrl: '',
-    supplierCents: null,
+    supplierUrl: 'https://de.aliexpress.com/item/1005008735132849.html',
+    supplierCents: 439,
   },
 ];
 

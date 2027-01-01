@@ -3,7 +3,7 @@ title: "LED-Maske: welche Wellenlänge sinnvoll ist"
 description: "Welche Wellenlängen eine LED-Maske haben sollte: was 415, 633 und 830 nm bedeuten, warum Nanometer-Angaben zählen und woran du ungenaue Daten erkennst."
 date: 2027-01-01
 keyword: "led maske wellenlänge"
-produkte: ["led-gesichtsmaske-silikon", "rotlicht-panel-tisch"]
+produkte: ["led-gesichtsmaske-silikon", "rotlicht-lampe-standfuss"]
 faq:
   - q: "Was bedeuten 633 nm und 830 nm bei einer LED-Maske?"
     a: "633 nm ist sichtbares rotes Licht, 830 nm liegt im unsichtbaren Nahinfrarot. Diese Kombination ist bei LED-Masken weit verbreitet. Andere Geräte nutzen benachbarte Werte wie 660 und 850 nm."
@@ -74,6 +74,6 @@ Für die Sicherheit bedeutet es: Schau auch dann nicht in die LEDs, wenn sie aus
 
 ## Welche Kombination für den Anfang reicht
 
-Für die meisten Routinen genügen zwei bis drei Wellenlängenbereiche: Rot als Basis, Nahinfrarot als Ergänzung und Blau, wenn es zu deiner Haut passt. Unsere [LED-Gesichtsmaske aus Silikon](/produkte/led-gesichtsmaske-silikon/) kombiniert genau diese drei Lichtarten. Wer lieber größere Flächen wie Dekolleté oder Arme einbezieht, schaut sich eher ein [Rotlicht-Panel für den Tisch](/produkte/rotlicht-panel-tisch/) an.
+Für die meisten Routinen genügen zwei bis drei Wellenlängenbereiche: Rot als Basis, Nahinfrarot als Ergänzung und Blau, wenn es zu deiner Haut passt. Unsere [LED-Gesichtsmaske aus Silikon](/produkte/led-gesichtsmaske-silikon/) kombiniert genau diese drei Lichtarten. Wer lieber größere Flächen wie Dekolleté oder Arme einbezieht, schaut sich eher ein [Rotlicht-Lampe mit Standfuß](/produkte/rotlicht-lampe-standfuss/) an.
 
 In jedem Fall gilt: Die Geräte sind Kosmetikgeräte und ergänzen eine Pflegeroutine. Sie sind kein Ersatz für ärztliche Behandlung, und keine Wellenlänge ändert daran etwas.

@@ -644,7 +644,7 @@ p {
 
 .bild {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   border-radius: var(--r);
   overflow: hidden;
   background: var(--verlauf-sanft);

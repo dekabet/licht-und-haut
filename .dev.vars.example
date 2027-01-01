@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local testing with `npx wrangler pages dev dist`.
+# In production set these in Cloudflare Pages > Settings > Variables and Secrets.
+STRIPE_SECRET_KEY=sk_test_xxx
+STRIPE_WEBHOOK_SECRET=whsec_xxx
+# Optional: URL that receives every paid order as JSON (for example an n8n webhook that emails it to you)
+ORDER_WEBHOOK_URL=
+# Optional: public address of the shop, used for Stripe return links. Defaults to the address of the request.
+SITE_URL=

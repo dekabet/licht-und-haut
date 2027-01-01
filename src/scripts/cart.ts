@@ -9,9 +9,30 @@ export interface CartLine {
 const KEY = 'lh-warenkorb';
 const MAX_QTY = 10;
 
+// Some browsers block storage (private mode, embedded previews). The cart then lives
+// in memory for the current page only, instead of failing.
+let memory = '[]';
+const store = {
+  get(): string {
+    try {
+      return localStorage.getItem(KEY) ?? '[]';
+    } catch {
+      return memory;
+    }
+  },
+  set(value: string): void {
+    memory = value;
+    try {
+      localStorage.setItem(KEY, value);
+    } catch {
+      /* storage blocked: keep the in-memory copy */
+    }
+  },
+};
+
 export function readCart(): CartLine[] {
   try {
-    const raw = JSON.parse(localStorage.getItem(KEY) ?? '[]');
+    const raw = JSON.parse(store.get());
     if (!Array.isArray(raw)) return [];
     return raw
       .filter((l) => l && typeof l.slug === 'string' && Number.isInteger(l.qty) && l.qty > 0)
@@ -22,7 +43,7 @@ export function readCart(): CartLine[] {
 }
 
 export function writeCart(lines: CartLine[]): void {
-  localStorage.setItem(KEY, JSON.stringify(lines));
+  store.set(JSON.stringify(lines));
   updateBadge();
   document.dispatchEvent(new CustomEvent('warenkorb:geaendert'));
 }

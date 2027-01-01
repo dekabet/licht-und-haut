@@ -36,4 +36,6 @@ for (const file of files) {
     writeFileSync(file, readFileSync(file, 'utf8').replaceAll('url(/_astro/', 'url(./'));
   }
 }
+// GitHub Pages runs files through Jekyll unless this marker file exists.
+writeFileSync(join(to, '.nojekyll'), '');
 console.log(`${files.length} files written to ${to}/`);

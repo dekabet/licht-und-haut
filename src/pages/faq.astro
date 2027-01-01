@@ -1,0 +1,25 @@
+---
+import Seite from '../layouts/Seite.astro';
+import { faq } from '../data/faq';
+import { faqLd } from '../lib/schema';
+---
+
+<Seite
+  title="Häufige Fragen"
+  description="Antworten auf häufige Fragen zu LED-Masken und Rotlicht-Geräten, zu Anwendung, Versand, Zahlung und Rückgabe bei Licht & Haut."
+  jsonLd={[faqLd(faq)]}
+>
+  <div class="fragen">
+    {
+      faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))
+    }
+  </div>
+  <p style="margin-top:var(--s3)">
+    Deine Frage ist nicht dabei? Schreib uns über die <a href="/kontakt/">Kontaktseite</a>.
+  </p>
+</Seite>

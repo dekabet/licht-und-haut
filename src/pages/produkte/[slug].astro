@@ -1,0 +1,166 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ProductArt from '../../components/ProductArt.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import WaveScale from '../../components/WaveScale.astro';
+import { products, type Product } from '../../data/products';
+import { site, collections, euro } from '../../data/site';
+import { breadcrumbLd, productLd } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const kollektion = collections.find((c) => c.slug === product.collection)!;
+const specs = product.specs.filter(([, value]) => value !== null);
+const alleArtikel = await getCollection('ratgeber');
+const artikel = product.articles
+  .map((slug) => alleArtikel.find((a) => a.id === slug))
+  .filter((a) => a !== undefined);
+const weitere = products.filter((p) => p.slug !== product.slug && p.collection === product.collection).slice(0, 3);
+const pfad = [
+  { label: kollektion.title, href: `/kollektion/${kollektion.slug}/` },
+  { label: product.title, href: `/produkte/${product.slug}/` },
+];
+const versandfrei = product.priceCents >= site.shipping.freeFromCents;
+---
+
+<Base
+  title={`${product.title} kaufen`}
+  description={`${product.short} ${euro(product.priceCents)}, Versand aus der EU in ${site.shipping.deliveryText}.`}
+  ogType="product"
+  jsonLd={[productLd(product), breadcrumbLd(pfad)]}
+>
+  <Crumbs items={[{ label: kollektion.title, href: `/kollektion/${kollektion.slug}/` }, { label: product.title }]} />
+
+  <section class="huelle produkt">
+    <div class="kachel">
+      <ProductArt art={product.art} title={product.title} image={product.image} />
+    </div>
+
+    <div>
+      <h1>{product.title}</h1>
+      <p class="leise mass">{product.short}</p>
+
+      <p class="preis-gross">{euro(product.priceCents)}</p>
+      <p class="leise klein">
+        inklusive Mehrwertsteuer, {
+          versandfrei ? (
+            <>
+              <a href="/versand/">Versand</a> kostenlos
+            </>
+          ) : (
+            <>
+              zuzüglich <a href="/versand/">Versand</a>
+            </>
+          )
+        }. Lieferzeit {site.shipping.deliveryText}.
+      </p>
+
+      <div class="kauf" data-kauf>
+        <div class="menge">
+          <button type="button" data-menge-schritt="-1" aria-label="Menge verringern">−</button>
+          <input type="number" data-menge value="1" min="1" max="10" inputmode="numeric" aria-label="Menge" />
+          <button type="button" data-menge-schritt="1" aria-label="Menge erhöhen">+</button>
+        </div>
+        <button class="knopf knopf-breit" type="button" data-in-den-korb={product.slug} data-titel={product.title}>
+          In den Warenkorb
+        </button>
+      </div>
+
+      <ul class="punkte" style="margin-top:var(--s3)">
+        {product.highlights.map((h) => <li>{h}</li>)}
+      </ul>
+
+      {
+        product.waves.length > 0 && (
+          <div class="feld" style="margin-bottom:var(--s3)">
+            <h2 style="font-size:1.15rem;letter-spacing:0">Lichtfarben dieses Geräts</h2>
+            <div style="padding:1rem .5rem .2rem">
+              <WaveScale waves={product.waves} />
+            </div>
+          </div>
+        )
+      }
+
+      {product.description.map((text) => <p class="mass">{text}</p>)}
+
+      <h2 style="font-size:1.4rem;margin-top:var(--s4)">So nutzt du das Gerät</h2>
+      <ol class="schritte">
+        {product.steps.map((step) => <li><p style="margin:.35rem 0 0">{step}</p></li>)}
+      </ol>
+
+      {
+        specs.length > 0 && (
+          <>
+            <h2 style="font-size:1.4rem;margin-top:var(--s4)">Technische Daten</h2>
+            <table class="tabelle">
+              <tbody>
+                {specs.map(([label, value]) => (
+                  <tr>
+                    <th scope="row">{label}</th>
+                    <td>{value}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <th scope="row">Lieferumfang</th>
+                  <td>{product.included.join(', ')}</td>
+                </tr>
+              </tbody>
+            </table>
+          </>
+        )
+      }
+
+      {
+        product.waves.length > 0 && (
+          <div class="hinweis" style="margin-top:var(--s4)">
+            <h2 style="font-size:1.1rem;letter-spacing:0">Bitte beachten</h2>
+            <p class="klein" style="margin:0">
+              Nicht direkt in die LEDs blicken und den Augenschutz nutzen. Sprich vor der Anwendung
+              mit deiner Ärztin oder deinem Arzt, wenn du lichtempfindlich bist, Medikamente nimmst,
+              die die Haut lichtempfindlich machen, schwanger bist oder an Epilepsie leidest. Das
+              Gerät ist ein Kosmetikgerät und kein Medizinprodukt.
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    artikel.length > 0 && (
+      <section class="abschnitt-eng huelle">
+        <h2>Mehr dazu im Ratgeber</h2>
+        <div class="ratgeber-liste" style="margin-top:var(--s3)">
+          {artikel.map((a) => (
+            <a class="ratgeber-karte" href={`/ratgeber/${a.id}/`}>
+              <h3>{a.data.title}</h3>
+              <p>{a.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    weitere.length > 0 && (
+      <section class="abschnitt-eng huelle">
+        <h2>Passt dazu</h2>
+        <div class="produkt-raster" style="margin-top:var(--s3)">
+          {weitere.map((p) => (
+            <ProductCard product={p} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</Base>

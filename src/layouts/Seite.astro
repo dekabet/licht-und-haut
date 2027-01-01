@@ -1,0 +1,35 @@
+---
+// Plain text page (help and legal pages).
+import Base from './Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { site } from '../data/site';
+import { breadcrumbLd } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Legal text that must be replaced by reviewed wording before launch. */
+  entwurf?: boolean;
+  jsonLd?: object[];
+}
+
+const { title, description, entwurf = false, jsonLd = [] } = Astro.props;
+---
+
+<Base title={title} description={description} jsonLd={[breadcrumbLd([{ label: title, href: Astro.url.pathname }]), ...jsonLd]}>
+  <Crumbs items={[{ label: title }]} />
+  <section class="abschnitt-eng huelle">
+    <div class="prosa">
+      <h1 style="font-size:clamp(2rem,4vw,3rem)">{title}</h1>
+      {
+        entwurf && !site.launched && (
+          <p class="entwurf klein">
+            Entwurf: Diese Seite enthält Platzhalter und Mustertext. Sie wird vor dem Start durch
+            geprüfte Rechtstexte ersetzt.
+          </p>
+        )
+      }
+      <slot />
+    </div>
+  </section>
+</Base>

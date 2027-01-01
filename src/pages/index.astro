@@ -1,0 +1,153 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProductArt from '../components/ProductArt.astro';
+import ProductCard from '../components/ProductCard.astro';
+import WaveScale from '../components/WaveScale.astro';
+import { products } from '../data/products';
+import { site, euro } from '../data/site';
+import { faq } from '../data/faq';
+import { organizationLd } from '../lib/schema';
+
+const haupt = products[0];
+const artikel = (await getCollection('ratgeber')).slice(0, 3);
+const fragen = faq.slice(0, 4);
+---
+
+<Base
+  title={`${site.name}: LED-Masken und Rotlicht-Geräte für zu Hause`}
+  description={site.description}
+  jsonLd={organizationLd()}
+>
+  <section class="huelle hero">
+    <div>
+      <h1>Zehn Minuten Licht am Abend.</h1>
+      <p class="gross">
+        LED-Masken und Rotlicht-Geräte für deine Pflegeroutine zu Hause. Versand aus der EU, ohne
+        Zollgebühren.
+      </p>
+      <div class="knoepfe">
+        <a class="knopf" href={`/produkte/${haupt.slug}/`}>LED-Gesichtsmaske ansehen</a>
+        <a class="knopf knopf-leer" href="/produkte/">Alle Geräte</a>
+      </div>
+      <p class="leise klein" style="margin-top:1.2rem">
+        LED-Gesichtsmaske aus Silikon für {euro(haupt.priceCents)}, inklusive Mehrwertsteuer
+      </p>
+    </div>
+    <div class="kachel">
+      <ProductArt art={haupt.art} title={haupt.title} image={haupt.image} />
+    </div>
+  </section>
+
+  <section class="abschnitt" style="background:var(--papier)">
+    <div class="huelle zwei">
+      <div>
+        <h2>Drei Lichtfarben auf einem Maßband</h2>
+        <p class="mass">
+          Licht wird in Nanometern gemessen. Blau liegt am kurzen Ende, Rot weiter hinten, und
+          Nahinfrarot liegt schon außerhalb dessen, was das Auge sieht. Deshalb wirkt eine Maske im
+          Nahinfrarot-Programm fast dunkel, obwohl sie eingeschaltet ist.
+        </p>
+        <p class="mass">
+          Auf jeder Produktseite zeigen wir dir an diesem Maßband, welche Lichtfarben das Gerät
+          abgibt.
+        </p>
+        <p><a href="/ratgeber/led-maske-farben-bedeutung/">Was die Lichtfarben bedeuten</a></p>
+      </div>
+      <div style="align-self:center">
+        <WaveScale waves={[415, 633, 830]} />
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt huelle">
+    <h2>Unsere Geräte</h2>
+    <div class="produkt-raster" style="margin-top:var(--s3)">
+      {products.map((p) => <ProductCard product={p} />)}
+    </div>
+  </section>
+
+  <section class="abschnitt" style="background:var(--papier)">
+    <div class="huelle zwei">
+      <div>
+        <h2>So läuft eine Anwendung ab</h2>
+        <p class="mass leise">
+          Eine LED-Maske braucht keine Vorbereitung und kein Zubehör. Wichtig ist nur, dass du
+          dabeibleibst: lieber regelmäßig kurz als selten lang.
+        </p>
+      </div>
+      <ol class="schritte">
+        <li>
+          <div>
+            <h3>Reinigen</h3>
+            <p class="leise">Gesicht waschen und abtrocknen. Make-up und Sonnencreme müssen runter.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Aufsetzen</h3>
+            <p class="leise">Maske anlegen, Augenschutz nutzen, Programm wählen. Der Timer schaltet ab.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Pflegen</h3>
+            <p class="leise">Danach Serum oder Creme auftragen, wie du es gewohnt bist.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="abschnitt huelle">
+    <h2>Gut informiert kaufen</h2>
+    <p class="mass leise">
+      Was die Geräte können und was nicht, erklären wir ohne Versprechen, die niemand halten kann.
+    </p>
+    <div class="ratgeber-liste" style="margin-top:var(--s3)">
+      {
+        artikel.map((a) => (
+          <a class="ratgeber-karte" href={`/ratgeber/${a.id}/`}>
+            <h3>{a.data.title}</h3>
+            <p>{a.data.description}</p>
+          </a>
+        ))
+      }
+    </div>
+    <p style="margin-top:var(--s3)"><a href="/ratgeber/">Alle Ratgeber</a></p>
+  </section>
+
+  <section class="abschnitt" style="background:var(--papier)">
+    <div class="huelle drei">
+      <div>
+        <h3>Versand aus der EU</h3>
+        <p class="leise">
+          Lieferung in {site.shipping.deliveryText}, ohne Zoll. Ab {euro(site.shipping.freeFromCents)} kostenlos.
+        </p>
+      </div>
+      <div>
+        <h3>14 Tage Widerrufsrecht</h3>
+        <p class="leise">Du kannst deine Bestellung innerhalb von 14 Tagen nach Erhalt widerrufen.</p>
+      </div>
+      <div>
+        <h3>Sicher bezahlen</h3>
+        <p class="leise">Die Zahlung läuft verschlüsselt über Stripe. Wir sehen keine Kartendaten.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt huelle">
+    <h2>Häufige Fragen</h2>
+    <div class="fragen mass" style="max-width:46rem">
+      {
+        fragen.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+    <p style="margin-top:var(--s3)"><a href="/faq/">Alle Fragen und Antworten</a></p>
+  </section>
+</Base>

@@ -1,0 +1,44 @@
+---
+import Seite from '../layouts/Seite.astro';
+import { site, euro } from '../data/site';
+---
+
+<Seite
+  title="Versand und Zahlung"
+  description="Versandkosten, Lieferzeit und Zahlungsarten bei Licht & Haut: Versand aus der EU, ab 49 € kostenlos innerhalb Deutschlands."
+>
+  <h2>Versandkosten</h2>
+  <ul>
+    <li>Ab {euro(site.shipping.freeFromCents)} Bestellwert: kostenlos</li>
+    <li>Unter {euro(site.shipping.freeFromCents)} Bestellwert: {euro(site.shipping.feeCents)}</li>
+  </ul>
+  <p>Wir liefern derzeit nur an Adressen in Deutschland.</p>
+
+  <h2>Lieferzeit</h2>
+  <p>
+    Die Ware wird aus einem Lager in der EU verschickt. Die Lieferung dauert in der Regel {
+      site.shipping.deliveryText
+    } ab Zahlungseingang. Zollgebühren fallen nicht an. Sobald das Paket unterwegs ist, bekommst du
+    eine E-Mail mit der Sendungsnummer.
+  </p>
+  <p>Bestellst du mehrere Geräte, können sie in getrennten Paketen ankommen.</p>
+
+  <h2>Zahlung</h2>
+  <p>
+    Die Zahlung läuft über den Zahlungsdienst Stripe. Welche Zahlungsarten angeboten werden, zum
+    Beispiel Kreditkarte, Klarna oder PayPal, siehst du im Bezahlschritt. Deine Zahlungsdaten gehen
+    verschlüsselt direkt an Stripe, wir erhalten sie nicht.
+  </p>
+
+  <h2>Rückgabe</h2>
+  <p>
+    Du hast 14 Tage Widerrufsrecht. Die Einzelheiten stehen auf der Seite
+    <a href="/widerruf/">Widerruf und Rückgabe</a>.
+  </p>
+
+  <h2>Altgeräte und Batterien</h2>
+  <p>
+    Elektrogeräte und Akkus gehören nicht in den Hausmüll. Du kannst sie kostenlos bei kommunalen
+    Sammelstellen abgeben. Löse vorher, wenn möglich, den Akku vom Gerät.
+  </p>
+</Seite>

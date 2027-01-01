@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products } from '../../data/products';
+import { breadcrumbLd } from '../../lib/schema';
+---
+
+<Base
+  title="Alle LED-Masken und Rotlicht-Geräte"
+  description="Alle Geräte von Licht & Haut im Überblick: LED-Masken, Rotlicht-Handgerät, Rotlicht-Panel und Zubehör. Versand aus der EU."
+  jsonLd={breadcrumbLd([{ label: 'Alle Geräte', href: '/produkte/' }])}
+>
+  <Crumbs items={[{ label: 'Alle Geräte' }]} />
+  <section class="abschnitt-eng huelle">
+    <h1>Alle Geräte</h1>
+    <p class="mass leise">
+      Sieben Geräte, bewusst wenige. Jedes zeigt auf seiner Seite, welche Lichtfarben es abgibt und
+      für wen es passt.
+    </p>
+    <div class="produkt-raster" style="margin-top:var(--s4)">
+      {products.map((p) => <ProductCard product={p} heading="h2" />)}
+    </div>
+  </section>
+</Base>

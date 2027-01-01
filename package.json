@@ -7,12 +7,16 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "launch-check": "node scripts/launch-check.mjs"
+    "launch-check": "node scripts/launch-check.mjs",
+    "test": "esbuild functions/api/checkout.ts functions/api/stripe-webhook.ts --bundle --format=esm --outdir=.test-build --log-level=warning && node tests/functions.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "latest",
     "@fontsource-variable/bricolage-grotesque": "latest",
     "@fontsource-variable/instrument-sans": "latest",
     "astro": "latest"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

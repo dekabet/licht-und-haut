@@ -1,0 +1,38 @@
+---
+// The wavelength scale: shows where a device's light sits between visible blue and
+// invisible near-infrared. Range drawn: 380 to 900 nanometres.
+interface Props {
+  waves: number[];
+}
+
+const { waves } = Astro.props;
+const von = 380;
+const bis = 900;
+const pos = (nm: number) => `${(((nm - von) / (bis - von)) * 100).toFixed(1)}%`;
+const name = (nm: number) => (nm < 500 ? 'Blau' : nm < 720 ? 'Rot' : 'Nahinfrarot');
+const sortiert = [...waves].sort((a, b) => a - b);
+---
+
+{
+  sortiert.length > 0 && (
+    <figure class="skala">
+      <div class="skala-band" aria-hidden="true">
+        {sortiert.map((nm) => (
+          <span class="skala-marke" style={`left:${pos(nm)}`} />
+        ))}
+      </div>
+      <ul class="skala-namen">
+        {sortiert.map((nm) => (
+          <li style={`left:${pos(nm)}`}>
+            <strong>{nm} nm</strong>
+            {name(nm)}
+          </li>
+        ))}
+      </ul>
+      <figcaption class="skala-fuss">
+        <span>sichtbares Licht</span>
+        <span>für das Auge unsichtbar</span>
+      </figcaption>
+    </figure>
+  )
+}

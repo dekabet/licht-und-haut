@@ -1,0 +1,25 @@
+---
+import Seite from '../layouts/Seite.astro';
+import { legal } from '../data/site';
+---
+
+<Seite title="Kontakt" description="So erreichst du Licht & Haut bei Fragen zu Geräten, Bestellung, Lieferung oder Rückgabe.">
+  <p>Wir antworten in der Regel innerhalb von zwei Werktagen.</p>
+
+  <h2>E-Mail</h2>
+  <p>{legal.email}</p>
+
+  <h2>Damit es schnell geht</h2>
+  <ul>
+    <li>Bei Fragen zu einer Bestellung: die E-Mail-Adresse, mit der du bestellt hast.</li>
+    <li>Bei einem Defekt: ein Foto und eine kurze Beschreibung, was passiert.</li>
+    <li>Bei einem Widerruf: ein Satz genügt, siehe <a href="/widerruf/">Widerruf und Rückgabe</a>.</li>
+  </ul>
+
+  <h2>Anschrift</h2>
+  <p>
+    {legal.company}<br />
+    {legal.street}<br />
+    {legal.city}
+  </p>
+</Seite>

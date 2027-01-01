@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { breadcrumbLd } from '../../lib/schema';
+
+const artikel = (await getCollection('ratgeber')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'de'));
+---
+
+<Base
+  title="Ratgeber: LED-Masken und Rotlicht verständlich erklärt"
+  description="Lichtfarben, Wellenlängen, Anwendung und Kauf: Der Ratgeber von Licht & Haut erklärt LED-Masken und Rotlicht-Geräte ohne leere Versprechen."
+  jsonLd={breadcrumbLd([{ label: 'Ratgeber', href: '/ratgeber/' }])}
+>
+  <Crumbs items={[{ label: 'Ratgeber' }]} />
+  <section class="abschnitt-eng huelle">
+    <h1>Ratgeber</h1>
+    <p class="mass leise">
+      Was die Lichtfarben bedeuten, wie du eine Maske anwendest und worauf du beim Kauf achten
+      solltest. Sachlich, mit klaren Grenzen dessen, was ein Kosmetikgerät leisten kann.
+    </p>
+    <div class="ratgeber-liste" style="margin-top:var(--s4)">
+      {
+        artikel.map((a) => (
+          <a class="ratgeber-karte" href={`/ratgeber/${a.id}/`}>
+            <h2 style="font-size:1.25rem;letter-spacing:-.01em;margin-bottom:.5rem">{a.data.title}</h2>
+            <p>{a.data.description}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>

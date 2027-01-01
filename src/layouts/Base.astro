@@ -1,0 +1,132 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wdth.css';
+import '@fontsource-variable/instrument-sans';
+import '../styles/global.css';
+import { site, collections, legal, euro } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Pages that should never be indexed (cart, thank-you page). */
+  noindex?: boolean;
+  jsonLd?: object | object[];
+  ogType?: 'website' | 'article' | 'product';
+}
+
+const { title, description, noindex = false, jsonLd, ogType = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const blockIndex = noindex || !site.launched;
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const path = Astro.url.pathname;
+const nav = [
+  ...collections.map((c) => ({ href: `/kollektion/${c.slug}/`, label: c.title })),
+  { href: '/ratgeber/', label: 'Ratgeber' },
+];
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {blockIndex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:image" content={new URL('/og.svg', site.url).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#2a0a12" />
+    {ld.map((entry) => <script type="application/ld+json" set:html={JSON.stringify(entry)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+    <p class="hinweisleiste">
+      Kostenloser Versand ab {euro(site.shipping.freeFromCents)} innerhalb Deutschlands
+    </p>
+    <header class="kopf">
+      <div class="huelle kopf-innen">
+        <a class="marke" href="/" aria-label={`${site.name}, zur Startseite`}>Licht <span>&amp;</span> Haut</a>
+        <nav class="haupt-nav" aria-label="Hauptnavigation">
+          {
+            nav.map((item) => (
+              <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+        <a class="korb-link" href="/warenkorb/">
+          Warenkorb
+          <span class="korb-zahl" data-korb-zahl data-leer="true" aria-label="Artikel im Warenkorb">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="inhalt">
+      <slot />
+    </main>
+
+    <footer class="fuss">
+      <div class="huelle">
+        <div class="fuss-raster">
+          <div>
+            <p class="marke" style="color:#fff">Licht <span>&amp;</span> Haut</p>
+            <p style="max-width:22rem;margin-top:.8rem">
+              LED-Masken und Rotlicht-Geräte für die Pflegeroutine zu Hause. Kosmetikgeräte, keine
+              Medizinprodukte.
+            </p>
+          </div>
+          <div>
+            <h2>Shop</h2>
+            <ul>
+              {collections.map((c) => <li><a href={`/kollektion/${c.slug}/`}>{c.title}</a></li>)}
+              <li><a href="/produkte/">Alle Geräte</a></li>
+              <li><a href="/ratgeber/">Ratgeber</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Hilfe</h2>
+            <ul>
+              <li><a href="/versand/">Versand und Zahlung</a></li>
+              <li><a href="/widerruf/">Widerruf und Rückgabe</a></li>
+              <li><a href="/faq/">Häufige Fragen</a></li>
+              <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Rechtliches</h2>
+            <ul>
+              <li><a href="/impressum/">Impressum</a></li>
+              <li><a href="/datenschutz/">Datenschutz</a></li>
+              <li><a href="/agb/">AGB</a></li>
+              <li><a href="/ueber-uns/">Über uns</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="fuss-unten">
+          Alle Preise inklusive Mehrwertsteuer, zuzüglich <a href="/versand/">Versandkosten</a>. © {
+            new Date().getFullYear()
+          }
+          {legal.company.startsWith('PLATZHALTER') ? site.name : legal.company}
+        </p>
+      </div>
+    </footer>
+
+    <div class="bestaetigung" data-bestaetigung role="status" aria-live="polite" hidden>
+      <p style="margin:0 0 .4rem" data-bestaetigung-text></p>
+      <a href="/warenkorb/">Zum Warenkorb</a>
+    </div>
+
+    <script>
+      import '../scripts/cart.ts';
+    </script>
+  </body>
+</html>

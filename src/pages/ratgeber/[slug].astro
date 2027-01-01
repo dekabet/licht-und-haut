@@ -1,0 +1,72 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products } from '../../data/products';
+import { articleLd, breadcrumbLd, faqLd } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const artikel = await getCollection('ratgeber');
+  return artikel.map((eintrag) => ({ params: { slug: eintrag.id }, props: { eintrag } }));
+}
+
+const { eintrag } = Astro.props;
+const { Content } = await render(eintrag);
+const { title, description, date, faq, produkte } = eintrag.data;
+const passend = produkte.map((slug) => products.find((p) => p.slug === slug)).filter((p) => p !== undefined);
+const stand = date.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const ld = [
+  articleLd({ title, description, date, slug: eintrag.id }),
+  breadcrumbLd([
+    { label: 'Ratgeber', href: '/ratgeber/' },
+    { label: title, href: `/ratgeber/${eintrag.id}/` },
+  ]),
+  ...(faq.length > 0 ? [faqLd(faq)] : []),
+];
+---
+
+<Base title={title} description={description} ogType="article" jsonLd={ld}>
+  <Crumbs items={[{ label: 'Ratgeber', href: '/ratgeber/' }, { label: title }]} />
+  <article class="abschnitt-eng huelle">
+    <div class="prosa">
+      <h1 style="font-size:clamp(2rem,4vw,3rem)">{title}</h1>
+      <p class="leise klein">Stand: {stand}</p>
+      <Content />
+
+      {
+        faq.length > 0 && (
+          <>
+            <h2>Häufige Fragen</h2>
+            <div class="fragen">
+              {faq.map((f) => (
+                <details>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </>
+        )
+      }
+
+      <p class="hinweis klein" style="margin-top:var(--s4)">
+        Dieser Ratgeber ersetzt keine ärztliche Beratung. LED- und Rotlicht-Geräte für zu Hause sind
+        Kosmetikgeräte und nicht zur Behandlung von Erkrankungen gedacht.
+      </p>
+    </div>
+  </article>
+
+  {
+    passend.length > 0 && (
+      <section class="abschnitt-eng huelle">
+        <h2>Geräte zum Thema</h2>
+        <div class="produkt-raster" style="margin-top:var(--s3)">
+          {passend.map((p) => (
+            <ProductCard product={p} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</Base>

@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products } from '../../data/products';
+import { collections } from '../../data/site';
+import { breadcrumbLd } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return collections.map((kollektion) => ({ params: { slug: kollektion.slug }, props: { kollektion } }));
+}
+
+const { kollektion } = Astro.props;
+const liste = products.filter((p) => p.collection === kollektion.slug);
+const slugs = new Set(liste.flatMap((p) => p.articles));
+const artikel = (await getCollection('ratgeber')).filter((a) => slugs.has(a.id)).slice(0, 3);
+---
+
+<Base
+  title={kollektion.seoTitle}
+  description={kollektion.seoDescription}
+  jsonLd={breadcrumbLd([{ label: kollektion.title, href: `/kollektion/${kollektion.slug}/` }])}
+>
+  <Crumbs items={[{ label: kollektion.title }]} />
+  <section class="abschnitt-eng huelle">
+    <h1>{kollektion.heading}</h1>
+    <p class="mass leise">{kollektion.intro}</p>
+    <div class="produkt-raster" style="margin-top:var(--s4)">
+      {liste.map((p) => <ProductCard product={p} heading="h2" />)}
+    </div>
+  </section>
+
+  {
+    artikel.length > 0 && (
+      <section class="abschnitt-eng huelle">
+        <h2>Vor dem Kauf lesen</h2>
+        <div class="ratgeber-liste" style="margin-top:var(--s3)">
+          {artikel.map((a) => (
+            <a class="ratgeber-karte" href={`/ratgeber/${a.id}/`}>
+              <h3>{a.data.title}</h3>
+              <p>{a.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+</Base>

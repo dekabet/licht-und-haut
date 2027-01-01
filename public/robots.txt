@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /warenkorb/
+Disallow: /danke/
+Disallow: /api/
+
+Sitemap: https://lichtundhaut.de/sitemap-index.xml

@@ -1,0 +1,21 @@
+---
+import type { Product } from '../data/products';
+import { euro } from '../data/site';
+import ProductArt from './ProductArt.astro';
+
+interface Props {
+  product: Product;
+  heading?: 'h2' | 'h3';
+}
+
+const { product, heading: Heading = 'h3' } = Astro.props;
+---
+
+<a class="produkt-karte" href={`/produkte/${product.slug}/`}>
+  <div class="kachel">
+    <ProductArt art={product.art} title={product.title} image={product.image} />
+  </div>
+  <Heading>{product.title}</Heading>
+  <p class="leise klein">{product.short}</p>
+  <p class="preis">{euro(product.priceCents)}</p>
+</a>

@@ -12,9 +12,7 @@ const { product, heading: Heading = 'h3' } = Astro.props;
 ---
 
 <a class="produkt-karte" href={`/produkte/${product.slug}/`}>
-  <div class="kachel">
-    <ProductArt art={product.art} title={product.title} image={product.image} />
-  </div>
+  <ProductArt title={product.title} waves={product.waves} image={product.image} />
   <Heading>{product.title}</Heading>
   <p class="leise klein">{product.short}</p>
   <p class="preis">{euro(product.priceCents)}</p>

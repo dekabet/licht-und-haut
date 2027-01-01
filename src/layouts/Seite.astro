@@ -19,11 +19,13 @@ const { title, description, entwurf = false, jsonLd = [] } = Astro.props;
 <Base title={title} description={description} jsonLd={[breadcrumbLd([{ label: title, href: Astro.url.pathname }]), ...jsonLd]}>
   <Crumbs items={[{ label: title }]} />
   <section class="abschnitt-eng huelle">
+    <div class="seitenkopf" style="margin-bottom:var(--space-xl)">
+      <h1>{title}</h1>
+    </div>
     <div class="prosa">
-      <h1 style="font-size:clamp(2rem,4vw,3rem)">{title}</h1>
       {
         entwurf && !site.launched && (
-          <p class="entwurf klein">
+          <p class="entwurf">
             Entwurf: Diese Seite enthält Platzhalter und Mustertext. Sie wird vor dem Start durch
             geprüfte Rechtstexte ersetzt.
           </p>

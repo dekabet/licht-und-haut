@@ -41,13 +41,11 @@ const versandfrei = product.priceCents >= site.shipping.freeFromCents;
   <Crumbs items={[{ label: kollektion.title, href: `/kollektion/${kollektion.slug}/` }, { label: product.title }]} />
 
   <section class="huelle produkt">
-    <div class="kachel">
-      <ProductArt art={product.art} title={product.title} image={product.image} />
-    </div>
+    <ProductArt title={product.title} waves={product.waves} image={product.image} farbig />
 
     <div>
       <h1>{product.title}</h1>
-      <p class="leise mass">{product.short}</p>
+      <p class="produkt-kurz">{product.short}</p>
 
       <p class="preis-gross">{euro(product.priceCents)}</p>
       <p class="leise klein">
@@ -75,32 +73,35 @@ const versandfrei = product.priceCents >= site.shipping.freeFromCents;
         </button>
       </div>
 
-      <ul class="punkte" style="margin-top:var(--s3)">
+      <ul class="punkte">
         {product.highlights.map((h) => <li>{h}</li>)}
       </ul>
 
       {
         product.waves.length > 0 && (
-          <div class="feld" style="margin-bottom:var(--s3)">
-            <h2 style="font-size:1.15rem;letter-spacing:0">Lichtfarben dieses Geräts</h2>
-            <div style="padding:1rem .5rem .2rem">
-              <WaveScale waves={product.waves} />
-            </div>
+          <div class="block">
+            <h2>Das Licht dieses Geräts</h2>
+            <WaveScale waves={product.waves} />
           </div>
         )
       }
 
-      {product.description.map((text) => <p class="mass">{text}</p>)}
+      <div class="block">
+        <h2>Was es ist</h2>
+        {product.description.map((text) => <p>{text}</p>)}
+      </div>
 
-      <h2 style="font-size:1.4rem;margin-top:var(--s4)">So nutzt du das Gerät</h2>
-      <ol class="schritte">
-        {product.steps.map((step) => <li><p style="margin:.35rem 0 0">{step}</p></li>)}
-      </ol>
+      <div class="block">
+        <h2>So nutzt du es</h2>
+        <ol class="schritte">
+          {product.steps.map((step) => <li><span>{step}</span></li>)}
+        </ol>
+      </div>
 
       {
         specs.length > 0 && (
-          <>
-            <h2 style="font-size:1.4rem;margin-top:var(--s4)">Technische Daten</h2>
+          <div class="block">
+            <h2>Technische Daten</h2>
             <table class="tabelle">
               <tbody>
                 {specs.map(([label, value]) => (
@@ -115,15 +116,15 @@ const versandfrei = product.priceCents >= site.shipping.freeFromCents;
                 </tr>
               </tbody>
             </table>
-          </>
+          </div>
         )
       }
 
       {
         product.waves.length > 0 && (
-          <div class="hinweis" style="margin-top:var(--s4)">
-            <h2 style="font-size:1.1rem;letter-spacing:0">Bitte beachten</h2>
-            <p class="klein" style="margin:0">
+          <div class="block hinweis">
+            <h2>Bitte beachten</h2>
+            <p>
               Nicht direkt in die LEDs blicken und den Augenschutz nutzen. Sprich vor der Anwendung
               mit deiner Ärztin oder deinem Arzt, wenn du lichtempfindlich bist, Medikamente nimmst,
               die die Haut lichtempfindlich machen, schwanger bist oder an Epilepsie leidest. Das
@@ -137,25 +138,31 @@ const versandfrei = product.priceCents >= site.shipping.freeFromCents;
 
   {
     artikel.length > 0 && (
-      <section class="abschnitt-eng huelle">
-        <h2>Mehr dazu im Ratgeber</h2>
-        <div class="ratgeber-liste" style="margin-top:var(--s3)">
-          {artikel.map((a) => (
-            <a class="ratgeber-karte" href={`/ratgeber/${a.id}/`}>
-              <h3>{a.data.title}</h3>
-              <p>{a.data.description}</p>
-            </a>
-          ))}
+      <section class="huelle abschnitt-eng">
+        <div class="kopfzeile">
+          <h2>Dazu im Ratgeber</h2>
         </div>
+        <ul class="reihen">
+          {artikel.map((a) => (
+            <li>
+              <a href={`/ratgeber/${a.id}/`}>
+                <h3>{a.data.title}</h3>
+                <p>{a.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
     )
   }
 
   {
     weitere.length > 0 && (
-      <section class="abschnitt-eng huelle">
-        <h2>Passt dazu</h2>
-        <div class="produkt-raster" style="margin-top:var(--s3)">
+      <section class="huelle abschnitt-eng">
+        <div class="kopfzeile" style="margin-bottom:var(--space-xl)">
+          <h2>Passt dazu</h2>
+        </div>
+        <div class="produkt-raster">
           {weitere.map((p) => (
             <ProductCard product={p} />
           ))}

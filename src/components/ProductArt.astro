@@ -1,118 +1,38 @@
 ---
-// Drawn product illustrations, used until real product photos are added
-// (set `image` on the product in src/data/products.ts).
-import type { Art } from '../data/products';
-
+// Picture slot for a product. With `image` set on the product, the photo fills the
+// slot. Until then the slot shows what the device emits: its wavelengths at poster
+// size. No drawn stand-in pictures.
 interface Props {
-  art: Art;
   title: string;
+  waves: number[];
   image?: string;
+  /** Show the photo in its real colours (product page) instead of the theme's duotone. */
+  farbig?: boolean;
 }
 
-const { art, title, image } = Astro.props;
-const id = `${art}-${Math.random().toString(36).slice(2, 8)}`;
-const koerper = '#efe7ea';
-const schatten = '#d9cdd2';
+const { title, waves, image, farbig = false } = Astro.props;
+const sortiert = [...waves].sort((a, b) => a - b);
 ---
 
-{
-  image ? (
-    <img src={image} alt={title} width="800" height="800" loading="lazy" />
-  ) : (
-    <svg viewBox="0 0 400 400" role="img" aria-label={`Illustration: ${title}`}>
-      <defs>
-        <pattern id={`led-${id}`} width="19" height="19" patternUnits="userSpaceOnUse">
-          <circle cx="9.5" cy="9.5" r="3.1" fill="#ff3b47" />
-        </pattern>
-        <filter id={`glow-${id}`} x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="7" />
-        </filter>
-        <radialGradient id={`aura-${id}`} cx="50%" cy="50%" r="50%">
-          <stop offset="0" stop-color="#ff3b47" stop-opacity="0.5" />
-          <stop offset="1" stop-color="#ff3b47" stop-opacity="0" />
-        </radialGradient>
-      </defs>
-      <circle class="led-licht" cx="200" cy="205" r="190" fill={`url(#aura-${id})`} />
-
-      {art === 'mask' && (
-        <g>
-          <path d="M92 118 C40 150 36 250 84 262" fill="none" stroke={schatten} stroke-width="10" stroke-linecap="round" />
-          <path d="M308 118 C360 150 364 250 316 262" fill="none" stroke={schatten} stroke-width="10" stroke-linecap="round" />
-          <path d="M200 62 C284 62 326 128 326 208 C326 300 264 350 200 350 C136 350 74 300 74 208 C74 128 116 62 200 62 Z" fill={koerper} />
-          <path d="M200 62 C284 62 326 128 326 208 C326 300 264 350 200 350 C136 350 74 300 74 208 C74 128 116 62 200 62 Z" fill={`url(#led-${id})`} filter={`url(#glow-${id})`} class="led-licht" />
-          <path d="M200 62 C284 62 326 128 326 208 C326 300 264 350 200 350 C136 350 74 300 74 208 C74 128 116 62 200 62 Z" fill={`url(#led-${id})`} />
-          <ellipse cx="152" cy="192" rx="33" ry="17" fill="#2a0a12" />
-          <ellipse cx="248" cy="192" rx="33" ry="17" fill="#2a0a12" />
-          <path d="M200 214 l-13 38 h26 Z" fill={koerper} />
-          <ellipse cx="200" cy="292" rx="30" ry="9" fill="#2a0a12" />
-        </g>
-      )}
-
-      {art === 'maskneck' && (
-        <g>
-          <path d="M118 286 C150 312 250 312 282 286 L306 368 C250 388 150 388 94 368 Z" fill={koerper} />
-          <path d="M118 286 C150 312 250 312 282 286 L306 368 C250 388 150 388 94 368 Z" fill={`url(#led-${id})`} filter={`url(#glow-${id})`} class="led-licht" />
-          <path d="M118 286 C150 312 250 312 282 286 L306 368 C250 388 150 388 94 368 Z" fill={`url(#led-${id})`} />
-          <path d="M200 34 C270 34 304 88 304 154 C304 230 252 272 200 272 C148 272 96 230 96 154 C96 88 130 34 200 34 Z" fill={koerper} />
-          <path d="M200 34 C270 34 304 88 304 154 C304 230 252 272 200 272 C148 272 96 230 96 154 C96 88 130 34 200 34 Z" fill={`url(#led-${id})`} filter={`url(#glow-${id})`} class="led-licht" />
-          <path d="M200 34 C270 34 304 88 304 154 C304 230 252 272 200 272 C148 272 96 230 96 154 C96 88 130 34 200 34 Z" fill={`url(#led-${id})`} />
-          <ellipse cx="160" cy="142" rx="27" ry="14" fill="#2a0a12" />
-          <ellipse cx="240" cy="142" rx="27" ry="14" fill="#2a0a12" />
-          <path d="M200 160 l-11 32 h22 Z" fill={koerper} />
-          <ellipse cx="200" cy="224" rx="25" ry="8" fill="#2a0a12" />
-        </g>
-      )}
-
-      {art === 'neck' && (
-        <g>
-          <path d="M118 96 C110 60 290 60 282 96" fill="none" stroke={schatten} stroke-width="10" stroke-linecap="round" />
-          <path d="M110 96 C140 146 260 146 290 96 L336 250 C300 336 100 336 64 250 Z" fill={koerper} />
-          <path d="M110 96 C140 146 260 146 290 96 L336 250 C300 336 100 336 64 250 Z" fill={`url(#led-${id})`} filter={`url(#glow-${id})`} class="led-licht" />
-          <path d="M110 96 C140 146 260 146 290 96 L336 250 C300 336 100 336 64 250 Z" fill={`url(#led-${id})`} />
-        </g>
-      )}
-
-      {art === 'wand' && (
-        <g transform="rotate(18 200 200)">
-          <rect x="168" y="150" width="64" height="210" rx="32" fill={koerper} />
-          <circle cx="200" cy="300" r="9" fill={schatten} />
-          <rect x="146" y="50" width="108" height="124" rx="26" fill={koerper} />
-          <rect x="158" y="62" width="84" height="100" rx="16" fill={`url(#led-${id})`} filter={`url(#glow-${id})`} class="led-licht" />
-          <rect x="158" y="62" width="84" height="100" rx="16" fill={`url(#led-${id})`} />
-        </g>
-      )}
-
-      {art === 'panel' && (
-        <g>
-          <path d="M150 312 L124 356 H276 L250 312 Z" fill={schatten} />
-          <rect x="104" y="48" width="192" height="270" rx="16" fill={koerper} />
-          <rect x="120" y="64" width="160" height="238" rx="8" fill={`url(#led-${id})`} filter={`url(#glow-${id})`} class="led-licht" />
-          <rect x="120" y="64" width="160" height="238" rx="8" fill={`url(#led-${id})`} />
-        </g>
-      )}
-
-      {art === 'hand' && (
-        <g>
-          <rect x="262" y="176" width="58" height="112" rx="29" transform="rotate(-24 291 232)" fill={koerper} />
-          <path d="M122 352 V178 C122 112 154 76 200 76 C246 76 278 112 278 178 V352 Z" fill={koerper} />
-          <path d="M122 352 V178 C122 112 154 76 200 76 C246 76 278 112 278 178 V352 Z" fill={`url(#led-${id})`} filter={`url(#glow-${id})`} class="led-licht" />
-          <path d="M122 352 V178 C122 112 154 76 200 76 C246 76 278 112 278 178 V352 Z" fill={`url(#led-${id})`} />
-          <rect x="122" y="322" width="156" height="30" fill={schatten} />
-        </g>
-      )}
-
-      {art === 'glasses' && (
-        <g>
-          <path d="M66 198 C30 190 22 210 18 226 M334 198 C370 190 378 210 382 226" fill="none" stroke={schatten} stroke-width="9" stroke-linecap="round" />
-          <path d="M176 196 C190 182 210 182 224 196" fill="none" stroke={koerper} stroke-width="10" stroke-linecap="round" />
-          <rect x="62" y="160" width="120" height="86" rx="40" fill={koerper} />
-          <rect x="218" y="160" width="120" height="86" rx="40" fill={koerper} />
-          <rect x="76" y="174" width="92" height="58" rx="28" fill="#2a0a12" />
-          <rect x="232" y="174" width="92" height="58" rx="28" fill="#2a0a12" />
-          <path d="M92 190 C104 182 120 182 130 186" fill="none" stroke="#ff3b47" stroke-width="4" stroke-linecap="round" opacity="0.8" />
-          <path d="M248 190 C260 182 276 182 286 186" fill="none" stroke="#ff3b47" stroke-width="4" stroke-linecap="round" opacity="0.8" />
-        </g>
-      )}
-    </svg>
-  )
-}
+<div class:list={['bild', { 'bild-farbig': farbig }]} data-slot data-alt={title}>
+  {image && <img src={image} alt={title} width="1200" height="1200" loading="lazy" />}
+  {
+    sortiert.length > 0 ? (
+      <>
+        <p class="bild-zahlen" aria-hidden="true">
+          {sortiert.map((nm) => (
+            <span>{nm}</span>
+          ))}
+        </p>
+        <p class="bild-einheit">Nanometer: {sortiert.join(', ')}</p>
+      </>
+    ) : (
+      <>
+        <p class="bild-zahlen" aria-hidden="true">
+          <span>Dicht</span>
+        </p>
+        <p class="bild-einheit">Augenschutz, lässt kaum Licht durch</p>
+      </>
+    )
+  }
+</div>

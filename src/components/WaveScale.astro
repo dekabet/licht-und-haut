@@ -1,6 +1,6 @@
 ---
-// The wavelength scale: shows where a device's light sits between visible blue and
-// invisible near-infrared. Range drawn: 380 to 900 nanometres.
+// The wavelength ruler: shows where a device's light sits between visible blue and
+// invisible near-infrared. Range drawn: 380 to 900 nanometres, one tick every 20.
 interface Props {
   waves: number[];
 }
@@ -15,23 +15,24 @@ const sortiert = [...waves].sort((a, b) => a - b);
 
 {
   sortiert.length > 0 && (
-    <figure class="skala">
-      <div class="skala-band" aria-hidden="true">
+    <figure class="lineal">
+      <div class="lineal-band" aria-hidden="true">
+        <span class="lineal-grenze" />
         {sortiert.map((nm) => (
-          <span class="skala-marke" style={`left:${pos(nm)}`} />
+          <span class="lineal-marke" style={`left:${pos(nm)}`} />
         ))}
       </div>
-      <ul class="skala-namen">
+      <ul class="lineal-namen">
         {sortiert.map((nm) => (
           <li style={`left:${pos(nm)}`}>
-            <strong>{nm} nm</strong>
+            <strong>{nm}</strong>
             {name(nm)}
           </li>
         ))}
       </ul>
-      <figcaption class="skala-fuss">
-        <span>sichtbares Licht</span>
-        <span>für das Auge unsichtbar</span>
+      <figcaption class="lineal-fuss">
+        <span>380 nm, sichtbares Licht</span>
+        <span>ab 700 nm unsichtbar, bis 900 nm</span>
       </figcaption>
     </figure>
   )

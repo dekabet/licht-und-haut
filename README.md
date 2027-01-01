@@ -28,8 +28,8 @@ The shop is built but not live. Run `npm run launch-check` to see what is open.
 | Questions and answers | `src/data/faq.ts` |
 | Guide articles (Markdown) | `src/content/ratgeber/` |
 | Pages | `src/pages/` |
-| Colours, type, layout | `src/styles/global.css` |
-| Product illustrations (used until photos exist) | `src/components/ProductArt.astro` |
+| Colours, type, layout | `src/styles/tokens.css` (theme), `src/styles/global.css` (pages) |
+| Product picture slot (shows wavelengths until a photo exists) | `src/components/ProductArt.astro` |
 | Checkout and order functions | `functions/api/` |
 
 ## Commands
@@ -64,6 +64,16 @@ explains how to run it.
 7. Place a test order with a Stripe test card, then a real one, and refund it.
 8. Set `launched: true` in `src/data/site.ts`. Until then every page tells
    search engines not to list it.
+
+## Design
+
+The look follows the "Manifesto" theme from Hallmark (`~/work/design-refs/hallmark`):
+a warm near-black sheet, Anton capitals at poster size, Public Sans for body
+text, hairlines, square edges and one red. Rules that keep it from drifting:
+every colour and font comes from a token in `tokens.css`, red is only for the
+one word in the hero, the primary button, and the single red band, and there are
+no drawn stand-in pictures. Product photos go into the picture slots; cards
+print them in the theme's duotone, the product page shows them in colour.
 
 ## Rules for texts
 

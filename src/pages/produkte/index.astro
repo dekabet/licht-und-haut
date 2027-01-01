@@ -13,12 +13,11 @@ import { breadcrumbLd } from '../../lib/schema';
 >
   <Crumbs items={[{ label: 'Alle Geräte' }]} />
   <section class="abschnitt-eng huelle">
-    <h1>Alle Geräte</h1>
-    <p class="mass leise">
-      Sieben Geräte, bewusst wenige. Jedes zeigt auf seiner Seite, welche Lichtfarben es abgibt und
-      für wen es passt.
-    </p>
-    <div class="produkt-raster" style="margin-top:var(--s4)">
+    <div class="seitenkopf">
+      <h1>Alle Geräte</h1>
+      <p>Sieben Stück, bewusst wenige. An jedem steht, welches Licht es abgibt.</p>
+    </div>
+    <div class="produkt-raster" style="margin-top:var(--space-xl)">
       {products.map((p) => <ProductCard product={p} heading="h2" />)}
     </div>
   </section>

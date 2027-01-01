@@ -1,8 +1,9 @@
 ---
-import '@fontsource-variable/bricolage-grotesque/wdth.css';
-import '@fontsource-variable/instrument-sans';
+import '@fontsource/anton/latin-400.css';
+import '@fontsource/anton/latin-ext-400.css';
+import '@fontsource-variable/public-sans';
 import '../styles/global.css';
-import { site, collections, legal, euro } from '../data/site';
+import { site, collections, legal } from '../data/site';
 
 interface Props {
   title: string;
@@ -43,17 +44,14 @@ const nav = [
     <meta property="og:image" content={new URL('/og.svg', site.url).href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#2a0a12" />
+    <meta name="theme-color" content="#1a1613" />
     {ld.map((entry) => <script type="application/ld+json" set:html={JSON.stringify(entry)} />)}
   </head>
   <body>
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-    <p class="hinweisleiste">
-      Kostenloser Versand ab {euro(site.shipping.freeFromCents)} innerhalb Deutschlands
-    </p>
     <header class="kopf">
       <div class="huelle kopf-innen">
-        <a class="marke" href="/" aria-label={`${site.name}, zur Startseite`}>Licht <span>&amp;</span> Haut</a>
+        <a class="marke" href="/" aria-label={`${site.name}, zur Startseite`}>Licht &amp; Haut</a>
         <nav class="haupt-nav" aria-label="Hauptnavigation">
           {
             nav.map((item) => (
@@ -65,7 +63,7 @@ const nav = [
         </nav>
         <a class="korb-link" href="/warenkorb/">
           Warenkorb
-          <span class="korb-zahl" data-korb-zahl data-leer="true" aria-label="Artikel im Warenkorb">0</span>
+          <span class="korb-zahl" data-korb-zahl aria-label="Artikel im Warenkorb">0</span>
         </a>
       </div>
     </header>
@@ -76,14 +74,8 @@ const nav = [
 
     <footer class="fuss">
       <div class="huelle">
+        <p class="plakat plakat-fuss" aria-hidden="true"><span>Licht &amp; Haut</span></p>
         <div class="fuss-raster">
-          <div>
-            <p class="marke" style="color:#fff">Licht <span>&amp;</span> Haut</p>
-            <p style="max-width:22rem;margin-top:.8rem">
-              LED-Masken und Rotlicht-Geräte für die Pflegeroutine zu Hause. Kosmetikgeräte, keine
-              Medizinprodukte.
-            </p>
-          </div>
           <div>
             <h2>Shop</h2>
             <ul>
@@ -112,16 +104,15 @@ const nav = [
           </div>
         </div>
         <p class="fuss-unten">
-          Alle Preise inklusive Mehrwertsteuer, zuzüglich <a href="/versand/">Versandkosten</a>. © {
-            new Date().getFullYear()
-          }
+          Kosmetikgeräte, keine Medizinprodukte. Alle Preise inklusive Mehrwertsteuer, zuzüglich
+          <a href="/versand/">Versandkosten</a>. © {new Date().getFullYear()}
           {legal.company.startsWith('PLATZHALTER') ? site.name : legal.company}
         </p>
       </div>
     </footer>
 
     <div class="bestaetigung" data-bestaetigung role="status" aria-live="polite" hidden>
-      <p style="margin:0 0 .4rem" data-bestaetigung-text></p>
+      <p data-bestaetigung-text></p>
       <a href="/warenkorb/">Zum Warenkorb</a>
     </div>
 

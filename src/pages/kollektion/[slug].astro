@@ -24,9 +24,11 @@ const artikel = (await getCollection('ratgeber')).filter((a) => slugs.has(a.id))
 >
   <Crumbs items={[{ label: kollektion.title }]} />
   <section class="abschnitt-eng huelle">
-    <h1>{kollektion.heading}</h1>
-    <p class="mass leise">{kollektion.intro}</p>
-    <div class="produkt-raster" style="margin-top:var(--s4)">
+    <div class="seitenkopf">
+      <h1>{kollektion.heading}</h1>
+      <p>{kollektion.intro}</p>
+    </div>
+    <div class="produkt-raster" style="margin-top:var(--space-xl)">
       {liste.map((p) => <ProductCard product={p} heading="h2" />)}
     </div>
   </section>
@@ -34,15 +36,19 @@ const artikel = (await getCollection('ratgeber')).filter((a) => slugs.has(a.id))
   {
     artikel.length > 0 && (
       <section class="abschnitt-eng huelle">
-        <h2>Vor dem Kauf lesen</h2>
-        <div class="ratgeber-liste" style="margin-top:var(--s3)">
-          {artikel.map((a) => (
-            <a class="ratgeber-karte" href={`/ratgeber/${a.id}/`}>
-              <h3>{a.data.title}</h3>
-              <p>{a.data.description}</p>
-            </a>
-          ))}
+        <div class="kopfzeile">
+          <h2>Erst lesen, dann kaufen</h2>
         </div>
+        <ul class="reihen">
+          {artikel.map((a) => (
+            <li>
+              <a href={`/ratgeber/${a.id}/`}>
+                <h3>{a.data.title}</h3>
+                <p>{a.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
     )
   }

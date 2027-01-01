@@ -14,20 +14,21 @@ const artikel = (await getCollection('ratgeber')).sort((a, b) => a.data.title.lo
 >
   <Crumbs items={[{ label: 'Ratgeber' }]} />
   <section class="abschnitt-eng huelle">
-    <h1>Ratgeber</h1>
-    <p class="mass leise">
-      Was die Lichtfarben bedeuten, wie du eine Maske anwendest und worauf du beim Kauf achten
-      solltest. Sachlich, mit klaren Grenzen dessen, was ein Kosmetikgerät leisten kann.
-    </p>
-    <div class="ratgeber-liste" style="margin-top:var(--s4)">
+    <div class="seitenkopf">
+      <h1>Ratgeber</h1>
+      <p>Was eine LED-Maske kann, was nicht, und worauf du beim Kauf achtest. Ohne Wunder.</p>
+    </div>
+    <ul class="reihen" style="margin-top:var(--space-xl);border-top:var(--rule-bar) solid var(--color-ink)">
       {
         artikel.map((a) => (
-          <a class="ratgeber-karte" href={`/ratgeber/${a.id}/`}>
-            <h2 style="font-size:1.25rem;letter-spacing:-.01em;margin-bottom:.5rem">{a.data.title}</h2>
-            <p>{a.data.description}</p>
-          </a>
+          <li>
+            <a href={`/ratgeber/${a.id}/`}>
+              <h2>{a.data.title}</h2>
+              <p>{a.data.description}</p>
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </section>
 </Base>

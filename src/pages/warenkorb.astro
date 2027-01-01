@@ -1,16 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProductArt from '../components/ProductArt.astro';
 import { products } from '../data/products';
 import { site, euro } from '../data/site';
 ---
 
 <Base title="Warenkorb" description="Dein Warenkorb bei Licht & Haut." noindex>
   <section class="abschnitt-eng huelle">
-    <h1>Warenkorb</h1>
+    <div class="seitenkopf">
+      <h1>Warenkorb</h1>
+    </div>
 
     <div data-korb-leer hidden>
-      <p class="mass">Dein Warenkorb ist leer. Such dir ein Gerät aus, dann erscheint es hier.</p>
+      <p class="mass" style="margin-block:var(--space-lg)">Noch leer. Such dir ein Gerät aus, dann steht es hier.</p>
       <a class="knopf" href="/produkte/">Geräte ansehen</a>
     </div>
 
@@ -19,17 +20,12 @@ import { site, euro } from '../data/site';
         {
           products.map((p) => (
             <article class="korb-zeile" data-zeile={p.slug} data-preis={p.priceCents} hidden>
-              <a class="kachel" href={`/produkte/${p.slug}/`} tabindex="-1" aria-hidden="true">
-                <ProductArt art={p.art} title={p.title} image={p.image} />
-              </a>
               <div>
                 <h2>
                   <a href={`/produkte/${p.slug}/`}>{p.title}</a>
                 </h2>
-                <p class="leise klein" style="margin:0 0 .5rem">
-                  {euro(p.priceCents)} pro Stück
-                </p>
-                <div style="display:flex;gap:1rem;align-items:center">
+                <p class="leise klein">{euro(p.priceCents)} pro Stück</p>
+                <div class="korb-bedienung">
                   <div class="menge">
                     <button type="button" data-menge-schritt="-1" aria-label="Menge verringern">−</button>
                     <input type="number" data-menge value="1" min="1" max="10" inputmode="numeric" aria-label={`Menge ${p.title}`} />
@@ -58,8 +54,8 @@ import { site, euro } from '../data/site';
           <span data-versandhinweis></span>
         </p>
         <button class="knopf knopf-breit" type="button" data-zur-kasse>Zur Kasse</button>
-        <p class="fehler klein" data-kasse-fehler role="alert" style="margin:.8rem 0 0" hidden></p>
-        <p class="leise klein" style="margin:.8rem 0 0">
+        <p class="fehler klein" data-kasse-fehler role="alert" hidden></p>
+        <p class="leise klein">
           Im nächsten Schritt gibst du Adresse und Zahlungsart bei unserem Zahlungsdienst Stripe ein.
           Mit der Bestellung akzeptierst du unsere <a href="/agb/">AGB</a> und nimmst die
           <a href="/widerruf/">Widerrufsbelehrung</a> zur Kenntnis.

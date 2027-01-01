@@ -29,9 +29,11 @@ const ld = [
 <Base title={title} description={description} ogType="article" jsonLd={ld}>
   <Crumbs items={[{ label: 'Ratgeber', href: '/ratgeber/' }, { label: title }]} />
   <article class="abschnitt-eng huelle">
+    <div class="seitenkopf" style="margin-bottom:var(--space-xl)">
+      <h1>{title}</h1>
+      <p class="leise klein" style="font-size:var(--text-sm)">Stand: {stand}</p>
+    </div>
     <div class="prosa">
-      <h1 style="font-size:clamp(2rem,4vw,3rem)">{title}</h1>
-      <p class="leise klein">Stand: {stand}</p>
       <Content />
 
       {
@@ -50,7 +52,7 @@ const ld = [
         )
       }
 
-      <p class="hinweis klein" style="margin-top:var(--s4)">
+      <p class="hinweis" style="margin-top:var(--space-2xl)">
         Dieser Ratgeber ersetzt keine ärztliche Beratung. LED- und Rotlicht-Geräte für zu Hause sind
         Kosmetikgeräte und nicht zur Behandlung von Erkrankungen gedacht.
       </p>
@@ -60,8 +62,10 @@ const ld = [
   {
     passend.length > 0 && (
       <section class="abschnitt-eng huelle">
-        <h2>Geräte zum Thema</h2>
-        <div class="produkt-raster" style="margin-top:var(--s3)">
+        <div class="kopfzeile" style="margin-bottom:var(--space-xl)">
+          <h2>Geräte zum Thema</h2>
+        </div>
+        <div class="produkt-raster">
           {passend.map((p) => (
             <ProductCard product={p} />
           ))}

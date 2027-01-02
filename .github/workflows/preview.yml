@@ -1,7 +1,6 @@
-# Builds the shop and puts a preview on GitHub Pages.
+# Builds the site and puts a preview on GitHub Pages.
 # The preview is the relative-path copy made by scripts/preview-export.mjs, so it
-# works under https://<account>.github.io/<repository>/. The checkout is not
-# connected there (it needs the Cloudflare functions and Stripe keys).
+# works under https://<account>.github.io/<repository>/.
 name: Preview
 
 on:
@@ -28,8 +27,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm test
       - run: npm run build
+      - run: npm test
       - run: node scripts/preview-export.mjs
       - uses: actions/upload-pages-artifact@v3
         with:

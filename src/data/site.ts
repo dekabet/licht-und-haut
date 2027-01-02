@@ -31,14 +31,17 @@ export function partnerLink(url: string): string {
 // Attributes every partner link carries: opens in a new tab and is marked as paid for search engines.
 export const partnerRel = 'sponsored nofollow noopener';
 
+// Taken on 02.01.2027 from the legal notice of seeberger-solutions.com, the owner's own
+// site. The Florida register itself was not re-read that day.
 export const legal = {
-  company: 'PLATZHALTER Firmenname',
-  owner: 'PLATZHALTER Vor- und Nachname',
-  street: 'PLATZHALTER Straße und Hausnummer',
-  city: 'PLATZHALTER PLZ und Ort',
-  country: 'PLATZHALTER Land',
+  company: 'Seeberger Solutions LLC',
+  form: 'Limited Liability Company nach dem Recht des US-Bundesstaats Florida',
+  owner: 'Kevin Seeberger',
+  street: '2880W Oakland Park Blvd, Suite 225C',
+  city: 'Oakland Park, FL 33311',
+  country: 'Vereinigte Staaten von Amerika',
+  register: 'Florida Department of State, Division of Corporations, Document Number L21000381765, eingetragen am 25. August 2021',
   email: 'PLATZHALTER E-Mail-Adresse',
-  phone: 'PLATZHALTER Telefonnummer',
 };
 
 export const collections = [

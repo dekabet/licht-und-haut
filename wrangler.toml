@@ -11,9 +11,12 @@ binding = "AI"
 [vars]
 CHAT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 
-# Preview deployments (any branch other than main) try a second model for comparison.
+# Branch deployments (any branch other than main) need their own copy of the settings.
+# To compare another model, change CHAT_MODEL here and deploy with a branch name.
+# Tried on 02.01.2027: "@cf/google/gemma-4-26b-a4b-it" gave no usable answer through
+# this function (every call ended in the pause message; cause not investigated).
 [env.preview.ai]
 binding = "AI"
 
 [env.preview.vars]
-CHAT_MODEL = "@cf/google/gemma-4-26b-a4b-it"
+CHAT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"

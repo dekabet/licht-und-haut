@@ -35,8 +35,9 @@ The "Fragen?" button opens a small AI assistant.
 - **Free questions** go to `/api/chat` (`functions/api/chat.ts`), a Cloudflare
   Pages Function that asks a Workers AI model. The model only knows the
   library and the product list and works under the rules in `systemText()`.
-- **Model**: set with `CHAT_MODEL` in `wrangler.toml`. Branch deployments
-  (anything but `main`) use the second model listed there, for comparison.
+- **Model**: set with `CHAT_MODEL` in `wrangler.toml` (Llama 3.3 70B on
+  Cloudflare Workers AI). Branch deployments (anything but `main`) have their
+  own setting there, to try another model without touching the live site.
 - **Limits**: 500 characters per message, 12 messages per conversation,
   12 questions per 10 minutes and 60 per day from one address. On Cloudflare's
   free plan the daily AI allowance cannot be exceeded; when it is used up the

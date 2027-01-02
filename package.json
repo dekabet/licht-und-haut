@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "launch-check": "node scripts/launch-check.mjs",
-    "test": "node tests/affiliate.test.mjs && esbuild functions/api/chat.ts --bundle --format=esm --outfile=.test-build/chat.js --log-level=warning && node tests/chat.test.mjs",
+    "test": "node tests/affiliate.test.mjs && esbuild functions/api/chat.ts src/data/chat-preise.ts --bundle --format=esm --outdir=.test-build --entry-names=[name] --log-level=warning && node tests/chat.test.mjs",
     "chat-fragen": "node scripts/chat-fragen.mjs",
     "deploy": "npm run build && npm test && wrangler pages deploy ./dist --project-name lichtroutine --branch main"
   },

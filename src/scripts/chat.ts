@@ -2,6 +2,7 @@
 // library in the browser. Only free questions go to /api/chat. The conversation lives
 // in memory and is gone when the page is left.
 import { normal } from '../data/chat-bibliothek';
+import { preisAntwort, type PreisDaten } from '../data/chat-preise';
 
 interface Eintrag {
   id: string;
@@ -35,6 +36,7 @@ if (knopf && fenster) {
   const zu = fenster.querySelector<HTMLButtonElement>('[data-chat-schliessen]')!;
 
   let bibliothek: Eintrag[] = [];
+  let preise: PreisDaten | undefined;
   let geladen = false;
   let wartet = false;
   const nachrichten: Nachricht[] = [];
@@ -75,10 +77,11 @@ if (knopf && fenster) {
     zeige('nutzer', text);
     merke('nutzer', text);
 
-    const bekannt = eintrag ?? fest(text);
+    // Fixed answers first: the library, then prices as the pages show them.
+    const bekannt = eintrag?.antwort ?? fest(text)?.antwort ?? (preise && preisAntwort(text, preise));
     if (bekannt) {
-      zeige('assistent', bekannt.antwort);
-      merke('assistent', bekannt.antwort);
+      zeige('assistent', bekannt);
+      merke('assistent', bekannt);
       return;
     }
 
@@ -110,7 +113,9 @@ if (knopf && fenster) {
     if (geladen) return;
     geladen = true;
     try {
-      bibliothek = (await (await fetch(`${basis}chat-bibliothek.json`)).json()) as Eintrag[];
+      const daten = (await (await fetch(`${basis}chat-bibliothek.json`)).json()) as { eintraege: Eintrag[]; preise: PreisDaten };
+      bibliothek = daten.eintraege;
+      preise = daten.preise;
     } catch {
       bibliothek = [];
     }

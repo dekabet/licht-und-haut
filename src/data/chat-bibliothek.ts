@@ -262,7 +262,7 @@ export const bibliothek: ChatEintrag[] = [
     gruppe: 'Kauf und Preis',
     frage: 'Stimmen die Preise auf der Seite?',
     antwort:
-      'Es sind die Preise, die der Händler an dem Tag angezeigt hat, der auf der Produktseite steht. Sie ändern sich häufig, deshalb steht „ca.“ davor. Es gilt der Preis, den du im Angebot siehst.',
+      'Es sind die Preise, die der Händler an dem Tag angezeigt hat, der auf der Produktseite steht. Sie ändern sich häufig, deshalb steht „ca.“ davor. Es gilt der Preis, den du im Angebot siehst. Frag mich nach dem Preis eines Geräts, dann nenne ich ihn so, wie er auf der Seite steht.',
   },
   {
     id: 'lieferung',

@@ -4,6 +4,10 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { bibliothek, festeAntwort, normal } from '../src/data/chat-bibliothek.ts';
 import { onRequest, systemText, sichere, lies, MAX_ZEICHEN } from '../.test-build/chat.js';
+import { readFileSync } from 'node:fs';
+import { preisAntwort, preisDaten } from '../.test-build/chat-preise.js';
+import { products } from '../src/data/products.ts';
+import { circa, partner } from '../src/data/site.ts';
 
 let failed = 0;
 const check = (ok, label) => {
@@ -64,6 +68,34 @@ const faelle = [
 ];
 for (const [text, id] of faelle) check(festeAntwort(text)?.id === id, `library: "${text}" -> ${id ?? 'model'}`);
 
+// ---- Prices: always the figure the product page shows -------------------------------------
+const daten = preisDaten(products, circa, partner);
+for (const p of products) {
+  const seite = readFileSync(join('dist', 'produkte', p.slug, 'index.html'), 'utf8').replaceAll('&nbsp;', '\u00a0');
+  check(seite.includes(circa(p.offerCents)), `prices: the page of ${p.slug} shows ${circa(p.offerCents)}`);
+}
+const preisFaelle = [
+  ['Was kostet die Maske für Gesicht und Hals?', 'led-maske-gesicht-hals'],
+  ['Wie teuer ist die Silikonmaske?', 'led-gesichtsmaske-silikon'],
+  ['Preis vom Handschuh?', 'rotlicht-handschuh'],
+  ['was kostet das handgerät', 'rotlicht-handgeraet'],
+  ['Wie viel kostet die Lampe mit Standfuß?', 'rotlicht-lampe-standfuss'],
+  ['Was kostet das Gerät für den Hals?', 'led-halsgeraet'],
+  ['Was kostet die Schutzbrille?', 'led-schutzbrille'],
+];
+for (const [text, slug] of preisFaelle) {
+  const p = products.find((x) => x.slug === slug);
+  const antwort = preisAntwort(text, daten) ?? '';
+  const andere = products.filter((x) => x.slug !== slug).some((x) => antwort.includes(circa(x.offerCents)));
+  check(antwort.includes(circa(p.offerCents)) && antwort.includes(`/produkte/${slug}/`) && !andere, `prices: "${text}" -> ${circa(p.offerCents)} only`);
+}
+const alle = preisAntwort('Was kosten die Geräte?', daten) ?? '';
+check(products.every((p) => alle.includes(circa(p.offerCents))), 'prices: a general price question lists all seven page prices');
+check(alle.includes(partner.priceChecked) && alle.includes(partner.shop), 'prices: the answer names the shop and the date');
+for (const text of ['Was kostet der Versand?', 'Wie oft soll ich die Maske benutzen?', 'Welche Maske passt zu mir?', 'Kommen Zollkosten dazu?'])
+  check(preisAntwort(text, daten) === undefined, `prices: "${text}" is not a price question`);
+check(festeAntwort('Was kostet die Shark Maske?')?.id === 'shark-currentbody', 'prices: a price question about another brand gets the brand answer');
+
 // ---- Endpoint ----------------------------------------------------------------------------
 const anfrage = (body, headers = {}) =>
   new Request('https://lichtroutine.de/api/chat', {
@@ -77,6 +109,12 @@ const ki = (antwort) => {
   return { calls, run: async (model, input) => (calls.push({ model, input }), antwort) };
 };
 
+{
+  const AI = ki({ response: 'egal' });
+  const d = await (await onRequest({ request: anfrage(frage('Was kostet die Maske für Gesicht und Hals?')), env: { AI } })).json();
+  const p = products.find((x) => x.slug === 'led-maske-gesicht-hals');
+  check(d.quelle === 'preise' && AI.calls.length === 0 && d.antwort.includes(circa(p.offerCents)), 'endpoint: a price question is answered from the page data and the model is not asked');
+}
 {
   const AI = ki({ response: 'Nimm die [LED-Gesichtsmaske aus Silikon](/produkte/led-gesichtsmaske-silikon/).' });
   const r = await onRequest({ request: anfrage(frage('Welche Maske passt zu mir?')), env: { AI } });

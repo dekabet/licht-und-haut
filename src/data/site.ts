@@ -41,7 +41,9 @@ export const legal = {
   city: 'Oakland Park, FL 33311',
   country: 'Vereinigte Staaten von Amerika',
   register: 'Florida Department of State, Division of Corporations, Document Number L21000381765, eingetragen am 25. August 2021',
-  email: 'PLATZHALTER E-Mail-Adresse',
+  // Follows the domain in site.url. Needs Cloudflare Email Routing on that domain,
+  // forwarding kontakt@ to the owner's mailbox, before launch.
+  email: `kontakt@${new URL(site.url).hostname}`,
 };
 
 export const collections = [

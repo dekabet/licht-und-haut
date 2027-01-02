@@ -37,6 +37,6 @@ Also needed outside this repository:
 - Prices re-checked at ${partner.shop} (last read: ${partner.priceChecked}) and partner.priceChecked updated
 - Permission for the product photos, or the pictures the programme supplies
 - Reviewed texts for Impressum and Datenschutz
-- Domain registered and connected (site.url is ${site.url})
+- Domain registered and added under Custom domains of the Cloudflare Pages project lichtroutine (site.url is ${site.url})
 - Cloudflare Email Routing: ${legal.email} forwarded to your mailbox, test mail received
 `);

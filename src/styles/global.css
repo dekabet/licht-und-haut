@@ -1866,6 +1866,234 @@ p {
 }
 
 /* ---------- Less motion on request ---------- */
+/* ---------- Chat assistant ---------- */
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.chat-knopf {
+  position: fixed;
+  right: clamp(0.9rem, 2.5vw, 1.6rem);
+  bottom: clamp(0.9rem, 2.5vw, 1.6rem);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.6rem 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tinte);
+  color: var(--weiss);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--schatten);
+  transition:
+    transform 0.25s var(--weich-aus),
+    bottom 0.45s var(--weich-aus);
+}
+
+.chat-knopf:hover {
+  transform: translateY(-2px);
+}
+
+.chat-knopf svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Make room for the sticky offer bar on product pages. */
+body:has(.kaufleiste.sichtbar) .chat-knopf {
+  bottom: 5rem;
+}
+
+.chat-offen .chat-knopf {
+  display: none;
+}
+
+.chat {
+  position: fixed;
+  right: clamp(0.6rem, 2.5vw, 1.6rem);
+  bottom: clamp(0.6rem, 2.5vw, 1.6rem);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: min(25rem, calc(100vw - 1.2rem));
+  height: min(36rem, calc(100dvh - 1.2rem));
+  border-radius: var(--r);
+  background: var(--creme);
+  box-shadow:
+    var(--schatten),
+    0 0 0 1px var(--linie);
+  overflow: hidden;
+}
+
+.chat[hidden] {
+  display: none;
+}
+
+@media (max-width: 34rem) {
+  .chat {
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    width: auto;
+    height: min(36rem, calc(100dvh - 1rem));
+  }
+}
+
+.chat-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem 0.85rem 1.2rem;
+  background: var(--verlauf);
+}
+
+.chat-kopf strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.chat-ki {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.chat-kopf .schliessen {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.55);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chat-verlauf {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.chat-hinweis {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--r-klein);
+  background: var(--sand);
+  color: var(--tinte-weich);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.chat-vorschlaege {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.chat-chip {
+  padding: 0.45rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--weiss);
+  box-shadow: inset 0 0 0 1.5px var(--linie);
+  color: var(--tinte);
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chat-chip:hover {
+  background: var(--blush);
+}
+
+.chat-blase {
+  max-width: 88%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 18px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.chat-nutzer {
+  align-self: flex-end;
+  background: var(--tinte);
+  color: var(--weiss);
+  border-bottom-right-radius: 6px;
+}
+
+.chat-assistent {
+  align-self: flex-start;
+  background: var(--weiss);
+  box-shadow: inset 0 0 0 1px var(--linie);
+  border-bottom-left-radius: 6px;
+}
+
+.chat-wartet {
+  color: var(--tinte-weich);
+  animation: chat-puls 1.1s ease-in-out infinite;
+}
+
+@keyframes chat-puls {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.chat-formular {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  border-top: 1px solid var(--linie);
+  background: var(--weiss);
+}
+
+.chat-formular textarea {
+  flex: 1;
+  min-height: 2.8rem;
+  max-height: 7rem;
+  padding: 0.65rem 0.9rem;
+  border: 0;
+  border-radius: 18px;
+  background: var(--creme);
+  box-shadow: inset 0 0 0 1.5px var(--linie);
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  resize: none;
+  field-sizing: content;
+}
+
+.chat-formular .knopf {
+  min-height: 2.8rem;
+  padding: 0.5rem 1.1rem;
+}
+
+.chat-formular .knopf:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

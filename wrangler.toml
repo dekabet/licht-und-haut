@@ -1,0 +1,19 @@
+# Cloudflare Pages settings. The site is the static build in ./dist; the chat endpoint
+# in ./functions/api/chat.ts uses the Workers AI binding below.
+name = "lichtroutine"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+# The chat model. Any Workers AI text model id works; the function reads both answer shapes.
+[vars]
+CHAT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+
+# Preview deployments (any branch other than main) try a second model for comparison.
+[env.preview.ai]
+binding = "AI"
+
+[env.preview.vars]
+CHAT_MODEL = "@cf/google/gemma-4-26b-a4b-it"

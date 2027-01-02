@@ -129,7 +129,38 @@ const meldungen = [
       </div>
     </footer>
 
+    <button class="chat-knopf" type="button" data-chat-oeffnen aria-expanded="false" aria-controls="chat-fenster">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 5h16v11H9l-5 4V5z" />
+      </svg>
+      Fragen?
+    </button>
+    <aside class="chat" id="chat-fenster" data-chat hidden role="dialog" aria-label="KI-Assistent von Lichtroutine">
+      <div class="chat-kopf">
+        <div>
+          <strong>Frag Lichtroutine</strong>
+          <span class="chat-ki">KI-Assistent</span>
+        </div>
+        <button class="schliessen" type="button" data-chat-schliessen aria-label="Chat schließen">×</button>
+      </div>
+      <div class="chat-verlauf" data-chat-verlauf aria-live="polite">
+        <p class="chat-hinweis">
+          Ich bin ein KI-Assistent und beantworte Fragen zu den Geräten und Ratgebern dieser Seite.
+          Ich kann mich irren und gebe keine ärztliche Beratung. Bitte gib keine Gesundheits- oder
+          persönlichen Daten ein. Freie Fragen werden zur Beantwortung an Cloudflare übermittelt,
+          mehr dazu im <a href="/datenschutz/">Datenschutz</a>.
+        </p>
+        <div class="chat-vorschlaege" data-chat-vorschlaege></div>
+      </div>
+      <form class="chat-formular" data-chat-formular>
+        <label class="nur-vorlesen" for="chat-feld">Deine Frage</label>
+        <textarea id="chat-feld" data-chat-feld rows="1" maxlength="500" placeholder="Deine Frage …" required></textarea>
+        <button class="knopf" type="submit" data-chat-senden>Senden</button>
+      </form>
+    </aside>
+
     <script>
+      import '../scripts/chat.ts';
       import '../scripts/ui.ts';
     </script>
   </body>

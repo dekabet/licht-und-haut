@@ -114,4 +114,10 @@ export const artikelBild: Record<string, string> = {
   'rotlicht-panel-oder-maske': 'rotlicht-am-fenster',
   'led-maske-kaufen-checkliste': 'serum-auftragen',
   'rotlicht-zuhause-einsteiger': 'gesicht-im-licht',
+  'led-maske-oder-rotlichtlampe': 'rotlicht-geraet-am-arm',
+  'was-bringt-eine-led-maske': 'portrait-abendlicht',
+  'led-maske-stiftung-warentest': 'creme-textur',
+  'led-maske-vor-oder-nach-skincare': 'haende-pflege',
+  'led-maske-action': 'creme-weiss',
+  'shark-cryoglow-oder-currentbody': 'gesicht-im-licht',
 };

@@ -65,6 +65,8 @@ Nach der Sitzung folgt deine normale Routine: Serum, Feuchtigkeitscreme, bei Bed
 
 Die Maske selbst wischst du nach jeder Nutzung mit einem weichen, leicht feuchten Tuch ab und lässt sie trocknen. Keine scharfen Reiniger, kein Eintauchen in Wasser, sofern die Anleitung das nicht ausdrücklich erlaubt. Eine saubere Innenseite ist auch eine Frage der Hautverträglichkeit, weil sich sonst Talg und Pflegereste sammeln.
 
+Was einzelne Hersteller zur Reihenfolge, zu Serum und zu Retinol sagen, steht im Beitrag [LED-Maske vor oder nach der Hautpflege](/ratgeber/led-maske-vor-oder-nach-skincare/).
+
 ## Augen schützen
 
 Schau nicht in die LEDs, auch nicht kurz zum Prüfen, ob alles leuchtet. Nahinfrarot ist unsichtbar, die LEDs arbeiten also auch dann, wenn du nichts siehst. Halte die Augen geschlossen und nutze den mitgelieferten Augenschutz. Wenn deine Maske keinen hat oder dir das Licht trotzdem zu hell ist, hilft eine separate LED-Schutzbrille.

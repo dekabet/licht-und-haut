@@ -80,3 +80,5 @@ Ein praktischer Tipp: Mach vor dem Start ein Foto bei Tageslicht und wiederhole 
 Drei Dinge gehen am Anfang besonders oft schief. Erstens: zu viel auf einmal. Wer in der ersten Woche täglich zwanzig Minuten ansetzt, hat häufig trockene Haut und nach zwei Wochen keine Lust mehr. Zweitens: zu viele Änderungen gleichzeitig. Wenn du mit dem Gerät auch ein neues Serum und ein Peeling einführst, weißt du nicht, worauf die Haut reagiert. Drittens: ein Gerät ohne nachvollziehbare Angaben. Worauf du beim Kauf schauen solltest, fasst die [Checkliste zum Kauf einer LED-Maske](/ratgeber/led-maske-kaufen-checkliste/) zusammen.
 
 Entscheide dich für eine Fläche und ein Gerät, leg drei feste Tage pro Woche fest und gib der Routine acht Wochen. Danach weißt du aus eigener Erfahrung, ob Rotlicht in deine Pflege gehört und ob ein größeres Gerät für dich sinnvoll wäre.
+
+Zwei Fragen, die am Anfang oft auftauchen: [LED-Maske oder Rotlichtlampe](/ratgeber/led-maske-oder-rotlichtlampe/) und [LED-Maske vor oder nach der Hautpflege](/ratgeber/led-maske-vor-oder-nach-skincare/).

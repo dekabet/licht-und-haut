@@ -80,3 +80,5 @@ Vorsicht ist bei Berichten angebracht, die feste Ergebnisse in Prozent oder medi
 Mehr auszugeben lohnt sich, wenn du dafür etwas bekommst, das du nutzt: eine größere Fläche, zum Beispiel mit der [LED-Maske für Gesicht und Hals](/produkte/led-maske-gesicht-hals/), bessere Passform, Akkubetrieb oder verlässlichen Service. Es lohnt sich nicht für zusätzliche Farben ohne Angaben, für App-Funktionen, die du nach einer Woche vergisst, oder für Versprechen, die kein Kosmetikgerät halten kann.
 
 Wenn du unsicher bist, ob eine Maske überhaupt das richtige Format für dich ist, hilft der Vergleich [Rotlicht-Panel oder Maske](/ratgeber/rotlicht-panel-oder-maske/) weiter.
+
+Zwei Beispiele aus beiden Preisklassen: die [LED-Maske von Action für 12 Euro](/ratgeber/led-maske-action/) und der Datenvergleich [Shark CryoGlow oder CurrentBody](/ratgeber/shark-cryoglow-oder-currentbody/).

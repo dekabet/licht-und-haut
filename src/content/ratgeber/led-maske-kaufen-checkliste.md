@@ -100,3 +100,5 @@ Zur dritten Frage hilft der Vergleich [Rotlicht-Panel oder Maske](/ratgeber/rotl
 ## Was keine Checkliste leisten kann
 
 Eine gute Maske ist die Voraussetzung, nicht das Ergebnis. Die Studienlage zu LED-Licht in der Hautpflege ist uneinheitlich, und wie deine Haut reagiert, zeigt sich erst über Wochen regelmäßiger Nutzung. Kauf deshalb ein Gerät, das du nachvollziehen kannst, halte dich an die Anleitung und sieh die Maske als Ergänzung deiner Pflege. Sie ist kein Ersatz für ärztliche Behandlung.
+
+Was Studien bisher zeigen, steht im Beitrag [Was bringt eine LED-Maske?](/ratgeber/was-bringt-eine-led-maske/). Ob es einen unabhängigen Test gibt, klärt der Beitrag [LED-Maske und Stiftung Warentest](/ratgeber/led-maske-stiftung-warentest/).

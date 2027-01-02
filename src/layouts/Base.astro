@@ -2,13 +2,12 @@
 import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/dm-sans';
 import '../styles/global.css';
-import { site, collections, legal, fotos, euro } from '../data/site';
-import { products } from '../data/products';
+import { site, collections, legal, fotos, partner } from '../data/site';
 
 interface Props {
   title: string;
   description: string;
-  /** Pages that should never be indexed (cart, thank-you page). */
+  /** Pages that should never be indexed. */
   noindex?: boolean;
   jsonLd?: object | object[];
   ogType?: 'website' | 'article' | 'product';
@@ -25,17 +24,12 @@ const nav = [
   { href: '/ratgeber/', label: 'Ratgeber' },
 ];
 const meldungen = [
-  `Kostenloser Versand ab ${euro(site.shipping.freeFromCents)}`,
-  `Lieferung in ${site.shipping.deliveryText} aus der EU`,
-  '14 Tage Widerrufsrecht',
-  'Ohne Zollgebühren',
-  'Sicher bezahlen über Stripe',
+  'Sieben Geräte, klar erklärt',
+  'Lichtfarben und Wellenlängen an jedem Gerät',
+  'Keine Heilversprechen',
+  `Kauf direkt bei ${partner.shop}`,
+  'Links mit * sind Partnerlinks',
 ];
-const shopDaten = {
-  products: products.map((p) => ({ slug: p.slug, title: p.title, priceCents: p.priceCents, image: p.image ?? '' })),
-  freeFrom: site.shipping.freeFromCents,
-  fee: site.shipping.feeCents,
-};
 ---
 
 <!doctype html>
@@ -65,7 +59,7 @@ const shopDaten = {
   <body>
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-    <div class="laufband" aria-label="Hinweise zum Einkauf">
+    <div class="laufband" aria-label="Hinweise zur Seite">
       <div class="laufband-spur">
         {[0, 1].map((runde) => meldungen.map((text) => <span aria-hidden={runde === 1 ? 'true' : undefined}>{text}</span>))}
       </div>
@@ -83,13 +77,7 @@ const shopDaten = {
           }
         </nav>
         <a class="marke" href="/" aria-label={`${site.name}, zur Startseite`}>Licht <em>&amp;</em> Haut</a>
-        <button class="korb-knopf" type="button" data-korb-oeffnen aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 8h14l-1 12H6L5 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" />
-          </svg>
-          Warenkorb
-          <span class="korb-zahl" data-korb-zahl aria-label="Artikel im Warenkorb">0</span>
-        </button>
+        <a class="korb-knopf" href="/produkte/">Alle Geräte</a>
       </div>
     </header>
 
@@ -118,9 +106,8 @@ const shopDaten = {
           <div>
             <h2>Hilfe</h2>
             <ul>
-              <li><a href="/versand/">Versand und Zahlung</a></li>
-              <li><a href="/widerruf/">Widerruf und Rückgabe</a></li>
               <li><a href="/faq/">Häufige Fragen</a></li>
+              <li><a href="/ueber-uns/">Über uns</a></li>
               <li><a href="/kontakt/">Kontakt</a></li>
             </ul>
           </div>
@@ -129,57 +116,20 @@ const shopDaten = {
             <ul>
               <li><a href="/impressum/">Impressum</a></li>
               <li><a href="/datenschutz/">Datenschutz</a></li>
-              <li><a href="/agb/">AGB</a></li>
-              <li><a href="/ueber-uns/">Über uns</a></li>
             </ul>
           </div>
         </div>
         <p class="fuss-unten">
-          Alle Preise inklusive Mehrwertsteuer, zuzüglich <a href="/versand/">Versandkosten</a>. ©
+          * Partnerlinks: Kaufst du über einen Link mit Sternchen, erhalten wir vom Händler eine
+          Provision. Der Preis bleibt für dich gleich. Wir verkaufen nicht selbst. Preise: Stand
+          {partner.priceChecked} bei {partner.shop}, Änderungen möglich. ©
           {new Date().getFullYear()}
           {legal.company.startsWith('PLATZHALTER') ? site.name : legal.company}. Stimmungsbilder: {fotos.join(', ')} (Unsplash). Produktbilder: Hersteller.
         </p>
       </div>
     </footer>
 
-    <div class="schleier" data-korb-schliessen></div>
-    <aside class="schublade" role="dialog" aria-modal="true" aria-label="Warenkorb">
-      <div class="schublade-kopf">
-        <h2>Warenkorb</h2>
-        <button class="schliessen" type="button" data-korb-schliessen aria-label="Warenkorb schließen">×</button>
-      </div>
-      <div class="versand-balken">
-        <span data-versand-text></span>
-        <div><i data-versand-balken></i></div>
-      </div>
-      <div class="schublade-liste">
-        <div class="schublade-leer" data-korb-leer>
-          <p>Noch ist nichts drin. Such dir ein Gerät aus, dann liegt es hier.</p>
-          <a class="knopf" href="/produkte/">Geräte ansehen</a>
-        </div>
-        <div data-korb-liste></div>
-      </div>
-      <div class="schublade-fuss" data-korb-voll hidden>
-        <dl>
-          <dt>Zwischensumme</dt>
-          <dd data-zwischensumme></dd>
-          <dt>Versand</dt>
-          <dd data-versand></dd>
-          <dt class="gesamt">Gesamt</dt>
-          <dd class="gesamt" data-gesamt></dd>
-        </dl>
-        <button class="knopf knopf-breit" type="button" data-zur-kasse>Zur Kasse</button>
-        <p class="fehler klein" data-kasse-fehler role="alert" hidden></p>
-        <p class="leise klein">
-          Preise inklusive Mehrwertsteuer. Es gelten unsere <a href="/agb/">AGB</a> und die
-          <a href="/widerruf/">Widerrufsbelehrung</a>. <a href="/warenkorb/">Warenkorb ansehen</a>
-        </p>
-      </div>
-    </aside>
-
-    <script type="application/json" id="shop-daten" set:html={JSON.stringify(shopDaten)} />
     <script>
-      import '../scripts/cart.ts';
       import '../scripts/ui.ts';
     </script>
   </body>

@@ -1,25 +1,25 @@
 ---
 import Seite from '../layouts/Seite.astro';
-import { legal } from '../data/site';
+import { legal, partner } from '../data/site';
 ---
 
-<Seite title="Kontakt" description="So erreichst du Licht & Haut bei Fragen zu Geräten, Bestellung, Lieferung oder Rückgabe.">
+<Seite title="Kontakt" description="So erreichst du Licht & Haut bei Fragen zu den vorgestellten Geräten oder zur Seite.">
   <p>Wir antworten in der Regel innerhalb von zwei Werktagen.</p>
 
   <h2>E-Mail</h2>
   <p>{legal.email}</p>
 
-  <h2>Damit es schnell geht</h2>
-  <ul>
-    <li>Bei Fragen zu einer Bestellung: die E-Mail-Adresse, mit der du bestellt hast.</li>
-    <li>Bei einem Defekt: ein Foto und eine kurze Beschreibung, was passiert.</li>
-    <li>Bei einem Widerruf: ein Satz genügt, siehe <a href="/widerruf/">Widerruf und Rückgabe</a>.</li>
-  </ul>
+  <h2>Fragen zu einer Bestellung</h2>
+  <p>
+    Wir verkaufen nicht selbst. Bei Fragen zu Lieferung, Rückgabe oder einem Defekt wende dich an
+    den Händler, bei dem du gekauft hast, also über dein Kundenkonto bei {partner.shop}.
+  </p>
 
   <h2>Anschrift</h2>
   <p>
     {legal.company}<br />
     {legal.street}<br />
-    {legal.city}
+    {legal.city}<br />
+    {legal.country}
   </p>
 </Seite>

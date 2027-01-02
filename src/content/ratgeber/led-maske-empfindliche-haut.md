@@ -86,7 +86,7 @@ Wisch die Innenseite der Maske nach jeder Nutzung mit einem weichen, leicht feuc
 
 Ein paar Eigenschaften machen empfindlicher Haut das Leben leichter:
 
-- weiches, flexibles Material, das nicht drückt, etwa bei unserer [LED-Gesichtsmaske aus Silikon](/produkte/led-gesichtsmaske-silikon/)
+- weiches, flexibles Material, das nicht drückt, etwa bei der [LED-Gesichtsmaske aus Silikon](/produkte/led-gesichtsmaske-silikon/)
 - getrennt schaltbare Farben, damit du mit Rot allein beginnen kannst
 - Timer und automatische Abschaltung
 - Augenschutz im Lieferumfang oder eine separate LED-Schutzbrille

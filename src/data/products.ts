@@ -1,20 +1,17 @@
-// Product catalogue. This file is the single source for the storefront AND for the
-// prices charged at checkout (functions/api/checkout.ts imports it), so a price can
-// never be changed from the browser.
+// Product catalogue for the affiliate site. We do not sell anything ourselves: every
+// product points to one offer at a partner shop (offerUrl), and the buy buttons lead
+// there through partnerLink() in site.ts.
 //
-// Every product is tied to one AliExpress listing (supplierUrl). Photos, lights and
-// technical data come from that listing, checked on 01.01.2027. "laut Anbieter"
-// marks figures taken from the seller's listing and not measured by us.
-// Before launch, for every product:
-//   - order a sample and confirm the data, the plug and the CE mark
-//   - confirm where the listing ships from and how long delivery takes
-//   - fill every `null` in specs (rows that are still null are not shown)
+// Photos, lights and technical data come from that offer, checked on 01.01.2027.
+// "laut Anbieter" marks figures taken from the seller's listing and not measured by us.
+// offerCents is the price the partner shop showed on partner.priceChecked (site.ts);
+// the pages show it as "ca." with that date. Re-check prices regularly.
+// Rows in specs that are still null are not shown.
 
 export interface Product {
   slug: string;
   title: string;
   short: string;
-  priceCents: number;
   collection: 'led-masken' | 'rotlicht-geraete' | 'zubehoer';
   /** Main picture, shown on cards and first on the product page. */
   image?: string;
@@ -34,10 +31,10 @@ export interface Product {
   specs: [label: string, value: string | null][];
   included: string[];
   articles: string[];
-  /** AliExpress listing this product is ordered from. */
-  supplierUrl: string;
-  /** Listing price in cents on the day it was checked, including shipping to Germany. */
-  supplierCents: number | null;
+  /** Offer at the partner shop the buy buttons lead to. */
+  offerUrl: string;
+  /** Price in cents the partner shop showed on the day it was checked, for delivery to Germany. */
+  offerCents: number;
 }
 
 const maskSteps = [
@@ -54,7 +51,6 @@ export const products: Product[] = [
     badge: 'Unser Liebling',
     title: 'LED-Gesichtsmaske aus Silikon',
     short: 'Weiche Maske mit sieben Lichtfarben und Nahinfrarot. Wiederaufladbar, mit Steuereinheit.',
-    priceCents: 9900,
     collection: 'led-masken',
     waves: [440, 630, 850],
     highlights: [
@@ -78,8 +74,8 @@ export const products: Product[] = [
     ],
     included: ['LED-Maske', 'Steuereinheit', 'Haltebänder', 'Ladekabel', 'Anleitung'],
     articles: ['led-maske-farben-bedeutung', 'led-maske-anwendung'],
-    supplierUrl: 'https://de.aliexpress.com/item/1005010225381336.html',
-    supplierCents: 5769,
+    offerUrl: 'https://de.aliexpress.com/item/1005010225381336.html',
+    offerCents: 5769,
   },
   {
     slug: 'led-maske-gesicht-hals',
@@ -88,7 +84,6 @@ export const products: Product[] = [
     badge: 'Gesicht + Hals',
     title: 'LED-Maske für Gesicht und Hals',
     short: 'Silikonmaske mit eigenem Halsteil. Sieben Lichtfarben und Nahinfrarot.',
-    priceCents: 12900,
     collection: 'led-masken',
     waves: [450, 625, 850],
     highlights: [
@@ -111,8 +106,8 @@ export const products: Product[] = [
     ],
     included: ['LED-Maske', 'Halsteil', 'Steuereinheit', 'Haltebänder', 'Augenschutz', 'Ladekabel', 'Beutel'],
     articles: ['led-maske-kaufen-checkliste', 'led-maske-anwendung'],
-    supplierUrl: 'https://de.aliexpress.com/item/1005007878938368.html',
-    supplierCents: 6999,
+    offerUrl: 'https://de.aliexpress.com/item/1005007878938368.html',
+    offerCents: 6999,
   },
   {
     slug: 'rotlicht-handschuh',
@@ -120,7 +115,6 @@ export const products: Product[] = [
     image2: '/produkte/rotlicht-handschuh-2.jpg',
     title: 'Rotlicht-Handschuh',
     short: 'Weiche Hülle für die Hand mit rotem und nahinfrarotem Licht, innen und außen.',
-    priceCents: 5900,
     collection: 'led-masken',
     waves: [],
     highlights: [
@@ -141,8 +135,8 @@ export const products: Product[] = [
     ],
     included: ['Rotlicht-Handschuh', 'Netzteil', 'Kabel mit Schalter'],
     articles: ['led-maske-wellenlaenge', 'led-maske-anwendung'],
-    supplierUrl: 'https://de.aliexpress.com/item/1005007744943008.html',
-    supplierCents: 4519,
+    offerUrl: 'https://de.aliexpress.com/item/1005007744943008.html',
+    offerCents: 4519,
   },
   {
     slug: 'rotlicht-handgeraet',
@@ -151,7 +145,6 @@ export const products: Product[] = [
     badge: 'Zum Einstieg',
     title: 'Rotlicht-Handgerät',
     short: 'Kleines Gerät aus Edelstahl für einzelne Partien, mit Timer, Etui und Schutzbrille.',
-    priceCents: 4900,
     collection: 'rotlicht-geraete',
     waves: [460, 630, 660, 850, 900],
     highlights: [
@@ -179,8 +172,8 @@ export const products: Product[] = [
     ],
     included: ['Rotlicht-Handgerät', 'Etui', 'Schutzbrille', 'Ladekabel'],
     articles: ['rotlicht-zuhause-einsteiger', 'rotlicht-panel-oder-maske'],
-    supplierUrl: 'https://de.aliexpress.com/item/1005013760573264.html',
-    supplierCents: 3659,
+    offerUrl: 'https://de.aliexpress.com/item/1005013760573264.html',
+    offerCents: 3659,
   },
   {
     slug: 'rotlicht-lampe-standfuss',
@@ -188,7 +181,6 @@ export const products: Product[] = [
     image2: '/produkte/rotlicht-lampe-standfuss-2.jpg',
     title: 'Rotlicht-Lampe mit Standfuß',
     short: 'Panel auf höhenverstellbarem Standfuß für größere Flächen, mit Timer und Fernbedienung am Kabel.',
-    priceCents: 11900,
     collection: 'rotlicht-geraete',
     waves: [660, 850],
     highlights: [
@@ -216,15 +208,14 @@ export const products: Product[] = [
     ],
     included: ['Rotlicht-Panel', 'Standfuß mit Stange', 'Kabel mit Bedienteil', 'Schlafmaske als Augenschutz'],
     articles: ['rotlicht-panel-oder-maske', 'rotlicht-zuhause-einsteiger'],
-    supplierUrl: 'https://de.aliexpress.com/item/1005012393185707.html',
-    supplierCents: 4779,
+    offerUrl: 'https://de.aliexpress.com/item/1005012393185707.html',
+    offerCents: 4779,
   },
   {
     slug: 'led-halsgeraet',
     image: '/produkte/led-halsgeraet-1.jpg',
     title: 'LED-Gerät für den Hals',
     short: 'Leichtes Gerät, das am Hals anliegt. Sieben Lichtfarben, kabellos.',
-    priceCents: 6900,
     collection: 'zubehoer',
     waves: [],
     highlights: [
@@ -251,8 +242,8 @@ export const products: Product[] = [
     ],
     included: ['LED-Gerät für den Hals', 'Ladekabel', 'Anleitung'],
     articles: ['led-maske-kaufen-checkliste', 'led-maske-farben-bedeutung'],
-    supplierUrl: 'https://de.aliexpress.com/item/1005009984512827.html',
-    supplierCents: 2639,
+    offerUrl: 'https://de.aliexpress.com/item/1005009984512827.html',
+    offerCents: 2639,
   },
   {
     slug: 'led-schutzbrille',
@@ -260,7 +251,6 @@ export const products: Product[] = [
     image2: '/produkte/led-schutzbrille-2.jpg',
     title: 'Schutzbrille für LED-Anwendungen',
     short: 'Lichtdichter Augenschutz mit verstellbarem Band für Maske, Handgerät und Lampe.',
-    priceCents: 990,
     collection: 'zubehoer',
     waves: [],
     highlights: ['Schirmt die Augen bei hellen LEDs ab', 'Verstellbares Band', 'Klein genug für unter die Maske'],
@@ -275,8 +265,8 @@ export const products: Product[] = [
     ],
     included: ['Schutzbrille'],
     articles: ['led-maske-empfindliche-haut', 'led-maske-anwendung'],
-    supplierUrl: 'https://de.aliexpress.com/item/1005008735132849.html',
-    supplierCents: 439,
+    offerUrl: 'https://de.aliexpress.com/item/1005008735132849.html',
+    offerCents: 439,
   },
 ];
 

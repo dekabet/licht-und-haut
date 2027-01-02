@@ -17,6 +17,7 @@ export function breadcrumbLd(items: { label: string; href: string }[]) {
   };
 }
 
+// No offer data on purpose: we are not the seller, the price belongs to the partner shop.
 export function productLd(p: Product) {
   return {
     '@context': 'https://schema.org',
@@ -24,31 +25,7 @@ export function productLd(p: Product) {
     name: p.title,
     description: p.short,
     sku: p.slug,
-    brand: { '@type': 'Brand', name: site.name },
     ...(p.image ? { image: abs(p.image) } : {}),
-    offers: {
-      '@type': 'Offer',
-      url: abs(`/produkte/${p.slug}/`),
-      priceCurrency: 'EUR',
-      price: (p.priceCents / 100).toFixed(2),
-      availability: 'https://schema.org/InStock',
-      itemCondition: 'https://schema.org/NewCondition',
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'DE' },
-        shippingRate: {
-          '@type': 'MonetaryAmount',
-          currency: 'EUR',
-          value: (p.priceCents >= site.shipping.freeFromCents ? 0 : site.shipping.feeCents / 100).toFixed(2),
-        },
-      },
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: 'DE',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 14,
-      },
-    },
   };
 }
 

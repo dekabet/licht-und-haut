@@ -38,7 +38,7 @@ Bei der LED-Anzahl lohnt ein zweiter Blick. Manche Hersteller zählen jede einze
 - Gibt es sichtbare Lücken an Schläfen oder Kieferlinie?
 - Lassen sich die Farben einzeln schalten?
 
-Für die meisten Routinen reichen drei Lichtarten. Unsere [LED-Gesichtsmaske aus Silikon](/produkte/led-gesichtsmaske-silikon/) bietet Rot, Nahinfrarot und Blau und verzichtet auf Mischfarben ohne Angaben.
+Für die meisten Routinen reichen drei Lichtarten. Die [LED-Gesichtsmaske aus Silikon](/produkte/led-gesichtsmaske-silikon/) bietet Rot, Nahinfrarot und Blau und verzichtet auf Mischfarben ohne Angaben.
 
 ## Passform, Akku und Bedienung
 

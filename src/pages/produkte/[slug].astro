@@ -5,7 +5,7 @@ import Crumbs from '../../components/Crumbs.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import Icon from '../../components/Icon.astro';
 import { products, type Product } from '../../data/products';
-import { site, collections, euro, artikelBild } from '../../data/site';
+import { collections, circa, partner, partnerLink, partnerRel, artikelBild } from '../../data/site';
 import { breadcrumbLd, productLd } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -28,15 +28,15 @@ const pfad = [
   { label: kollektion.title, href: `/kollektion/${kollektion.slug}/` },
   { label: product.title, href: `/produkte/${product.slug}/` },
 ];
-const versandfrei = product.priceCents >= site.shipping.freeFromCents;
+const angebot = partnerLink(product.offerUrl);
 const bilder = [product.image, product.image2].filter((b) => b !== undefined);
 const name = (nm: number) => (nm < 500 ? 'Blau' : nm < 720 ? 'Rot' : 'Nahinfrarot');
 const farbe = (nm: number) => (nm < 500 ? 'blau' : nm < 720 ? 'rot' : 'nir');
 ---
 
 <Base
-  title={`${product.title} kaufen`}
-  description={`${product.short} ${euro(product.priceCents)}, Versand aus der EU in ${site.shipping.deliveryText}.`}
+  title={`${product.title}: Daten, Preis und Angebot`}
+  description={`${product.short} Lichtfarben, technische Daten und der Preis bei ${partner.shop}.`}
   ogType="product"
   jsonLd={[productLd(product), breadcrumbLd(pfad)]}
 >
@@ -88,35 +88,21 @@ const farbe = (nm: number) => (nm < 500 ? 'blau' : nm < 720 ? 'rot' : 'nir');
       }
 
       <div>
-        <p class="preis-gross">{euro(product.priceCents)}</p>
+        <p class="preis-gross">{circa(product.offerCents)}</p>
         <p class="leise klein" style="margin-top:.4rem">
-          inklusive Mehrwertsteuer, {
-            versandfrei ? (
-              <>
-                <a href="/versand/">Versand</a> kostenlos
-              </>
-            ) : (
-              <>
-                zuzüglich <a href="/versand/">Versand</a>
-              </>
-            )
-          }
+          Preis bei {partner.shop} am {partner.priceChecked}, inklusive Lieferung nach Deutschland. Er kann
+          sich geändert haben.
         </p>
       </div>
 
       <div class="kauf" data-kauf>
-        <div class="menge">
-          <button type="button" data-menge-schritt="-1" aria-label="Menge verringern">−</button>
-          <input type="number" data-menge value="1" min="1" max="10" inputmode="numeric" aria-label="Menge" />
-          <button type="button" data-menge-schritt="1" aria-label="Menge erhöhen">+</button>
-        </div>
-        <button class="knopf knopf-breit" type="button" data-in-den-korb={product.slug}>In den Warenkorb</button>
+        <a class="knopf knopf-breit" href={angebot} target="_blank" rel={partnerRel}>Zum Angebot bei {partner.shop}*</a>
       </div>
 
       <div class="zusagen">
-        <span><Icon name="lkw" /> Lieferung in {site.shipping.deliveryText} aus der EU, ohne Zoll</span>
-        <span><Icon name="zurueck" /> 14 Tage Widerrufsrecht</span>
-        <span><Icon name="schloss" /> Sichere Zahlung über Stripe</span>
+        <span><Icon name="auge" /> Du kaufst direkt bei {partner.shop}, nicht bei uns</span>
+        <span><Icon name="lkw" /> Lieferzeit, Versand und Rückgabe stehen im Angebot</span>
+        <span><Icon name="stern" /> * Partnerlink: Wir erhalten eine Provision, dein Preis bleibt gleich</span>
       </div>
 
       <ul class="haken">
@@ -213,8 +199,8 @@ const farbe = (nm: number) => (nm < 500 ? 'blau' : nm < 720 ? 'rot' : 'nir');
 
   <div class="kaufleiste" data-kaufleiste>
     <span>
-      <span class="name">{product.title}, </span><strong>{euro(product.priceCents)}</strong>
+      <span class="name">{product.title}, </span><strong>{circa(product.offerCents)}</strong>
     </span>
-    <button class="knopf" type="button" data-in-den-korb={product.slug}>In den Warenkorb</button>
+    <a class="knopf" href={angebot} target="_blank" rel={partnerRel}>Zum Angebot*</a>
   </div>
 </Base>

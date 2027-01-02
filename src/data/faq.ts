@@ -1,4 +1,4 @@
-import { site, euro } from './site';
+import { partner } from './site';
 
 export const faq = [
   {
@@ -10,16 +10,20 @@ export const faq = [
     a: 'Nein. Es sind Kosmetikgeräte für die Pflegeroutine zu Hause. Sie ersetzen keine ärztliche Behandlung und sind nicht zur Behandlung von Hauterkrankungen gedacht.',
   },
   {
-    q: 'Woher wird geliefert und wie lange dauert es?',
-    a: `Die Ware kommt aus einem Lager in der EU. Die Lieferung dauert in der Regel ${site.shipping.deliveryText}, Zollgebühren fallen nicht an.`,
+    q: 'Verkauft ihr die Geräte selbst?',
+    a: `Nein. Wir stellen Geräte vor und erklären sie. Kaufen kannst du sie über unsere Links direkt bei ${partner.shop}. Dein Vertrag kommt mit dem Händler dort zustande, nicht mit uns.`,
   },
   {
-    q: 'Was kostet der Versand?',
-    a: `Ab ${euro(site.shipping.freeFromCents)} Bestellwert ist der Versand innerhalb Deutschlands kostenlos. Darunter berechnen wir ${euro(site.shipping.feeCents)}.`,
+    q: 'Was bedeutet das Sternchen an den Links?',
+    a: 'Links mit Sternchen sind Partnerlinks. Kaufst du darüber, erhalten wir vom Händler eine Provision. Für dich ändert sich der Preis nicht.',
   },
   {
-    q: 'Kann ich meine Bestellung zurückgeben?',
-    a: 'Ja. Du hast 14 Tage Widerrufsrecht ab Erhalt der Ware. Wie die Rückgabe abläuft, steht auf der Seite Widerruf und Rückgabe.',
+    q: 'Stimmen die Preise auf der Seite?',
+    a: `Es sind die Preise, die ${partner.shop} am ${partner.priceChecked} für die Lieferung nach Deutschland angezeigt hat. Preise dort ändern sich häufig. Es gilt der Preis, den du im Angebot siehst.`,
+  },
+  {
+    q: 'An wen wende ich mich bei Fragen zu Lieferung, Rückgabe oder einem Defekt?',
+    a: `An den Händler, bei dem du gekauft hast, also über dein Kundenkonto bei ${partner.shop}. Versand, Widerruf und Gewährleistung laufen über ihn. Lieferzeit und Versandort stehen im jeweiligen Angebot.`,
   },
   {
     q: 'Brauche ich einen Augenschutz?',
@@ -28,13 +32,5 @@ export const faq = [
   {
     q: 'Wer sollte die Geräte nicht ohne Rücksprache nutzen?',
     a: 'Sprich vorher mit deiner Ärztin oder deinem Arzt, wenn du lichtempfindlich bist, Medikamente nimmst, die die Haut lichtempfindlich machen, schwanger bist oder an Epilepsie leidest.',
-  },
-  {
-    q: 'Wie kann ich bezahlen?',
-    a: 'Die Zahlung läuft über den Zahlungsdienst Stripe. Welche Zahlungsarten dir angeboten werden, siehst du im Bezahlschritt.',
-  },
-  {
-    q: 'Gibt es eine Gewährleistung?',
-    a: 'Ja, es gilt die gesetzliche Gewährleistung von zwei Jahren.',
   },
 ];

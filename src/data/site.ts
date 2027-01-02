@@ -1,4 +1,4 @@
-// Central settings for the shop. Everything marked PLATZHALTER must be filled in before launch.
+// Central settings for the site. Everything marked PLATZHALTER must be filled in before launch.
 // `npm run launch-check` lists what is still open.
 
 export const site = {
@@ -6,27 +6,39 @@ export const site = {
   url: 'https://lichtundhaut.de',
   tagline: 'LED-Lichtpflege für zu Hause',
   description:
-    'LED-Masken und Rotlicht-Geräte für deine Pflegeroutine. Versand aus der EU, 14 Tage Widerrufsrecht.',
-  // While false, every page carries a noindex tag so search engines do not list an unfinished shop.
+    'LED-Masken und Rotlicht-Geräte für deine Pflegeroutine: sieben Geräte mit Lichtfarben, Daten und Preis, dazu ein ehrlicher Ratgeber.',
+  // While false, every page carries a noindex tag so search engines do not list an unfinished site.
   launched: false,
-  shipping: {
-    freeFromCents: 4900,
-    feeCents: 490,
-    countries: ['DE'],
-    deliveryText: '4 bis 8 Werktage',
-  },
 };
+
+// The partner shop the buy buttons lead to. We earn a commission on purchases made
+// through these links; we do not sell, ship or take payment ourselves.
+export const partner = {
+  shop: 'AliExpress',
+  // Tracking link pattern from the affiliate programme, with {url} where the encoded
+  // address of the offer goes, for example
+  // 'https://www.awin1.com/cread.php?awinmid=111&awinaffid=222&ued={url}'.
+  // While empty, the buttons link straight to the offer and no commission is earned.
+  linkTemplate: '',
+  // Day the prices in products.ts were read at the partner shop.
+  priceChecked: '1. Januar 2027',
+};
+
+export function partnerLink(url: string): string {
+  return partner.linkTemplate ? partner.linkTemplate.replace('{url}', encodeURIComponent(url)) : url;
+}
+
+// Attributes every partner link carries: opens in a new tab and is marked as paid for search engines.
+export const partnerRel = 'sponsored nofollow noopener';
 
 export const legal = {
   company: 'PLATZHALTER Firmenname',
   owner: 'PLATZHALTER Vor- und Nachname',
   street: 'PLATZHALTER Straße und Hausnummer',
   city: 'PLATZHALTER PLZ und Ort',
-  country: 'Deutschland',
+  country: 'PLATZHALTER Land',
   email: 'PLATZHALTER E-Mail-Adresse',
   phone: 'PLATZHALTER Telefonnummer',
-  vatId: 'PLATZHALTER USt-IdNr. oder Hinweis auf Kleinunternehmerregelung',
-  weeeNumber: 'PLATZHALTER WEEE-Reg.-Nr.',
 };
 
 export const collections = [
@@ -38,7 +50,7 @@ export const collections = [
       'Weiche Silikonmasken mit roten, nahinfraroten und blauen LEDs. Aufsetzen, Programm wählen, zehn Minuten zurücklehnen.',
     seoTitle: 'LED-Masken kaufen: Gesicht, Hals und Hände',
     seoDescription:
-      'LED-Masken aus Silikon mit Rot, Nahinfrarot und Blau. Kabellos, mit Timer, Versand aus der EU in 4 bis 8 Werktagen.',
+      'LED-Masken aus Silikon mit Rot, Nahinfrarot und Blau im Überblick: Lichtfarben, Daten, Preis und der Link zum Angebot.',
   },
   {
     slug: 'rotlicht-geraete',
@@ -48,7 +60,7 @@ export const collections = [
       'Ein Handgerät für einzelne Partien und ein Tischpanel für größere Flächen. Für alle, die Rotlicht ohne Maske nutzen möchten.',
     seoTitle: 'Rotlicht-Geräte für zu Hause kaufen',
     seoDescription:
-      'Rotlicht-Handgerät und Rotlicht-Panel für die Pflegeroutine zu Hause. Versand aus der EU, 14 Tage Widerrufsrecht.',
+      'Rotlicht-Handgerät und Rotlicht-Lampe für die Pflegeroutine zu Hause: Lichtfarben, Daten, Preis und der Link zum Angebot.',
   },
   {
     slug: 'zubehoer',
@@ -57,7 +69,7 @@ export const collections = [
     intro: 'Augenschutz und Ergänzungen, die zur Maske oder zum Panel passen.',
     seoTitle: 'Zubehör für LED-Masken und Rotlicht-Geräte',
     seoDescription:
-      'Schutzbrille und Aufsätze für LED-Masken und Rotlicht-Geräte. Passend zu den Geräten von Licht & Haut.',
+      'Schutzbrille und Ergänzungen für LED-Masken und Rotlicht-Geräte, mit Preis und Link zum Angebot.',
   },
 ] as const;
 
@@ -65,9 +77,14 @@ export function euro(cents: number): string {
   return (cents / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 }
 
+// Prices are the partner shop's and change, so they are always shown as approximate.
+export function circa(cents: number): string {
+  return `ca. ${euro(cents)}`;
+}
+
 // Photo credits for the mood pictures in /public/bilder: Unsplash, under the Unsplash
 // License (free to use, also commercially). Product pictures in /public/produkte come
-// from the suppliers' AliExpress listings.
+// from the sellers' offers at the partner shop.
 export const fotos = [
   'Nico Wagemans',
   'Fleur Kaan',

@@ -1,21 +1,33 @@
 ---
 import Seite from '../layouts/Seite.astro';
+import { partner } from '../data/site';
 ---
 
 <Seite
   title="Über uns"
-  description="Licht & Haut ist ein kleiner Online-Shop für LED-Masken und Rotlicht-Geräte, mit wenigen ausgewählten Geräten und ehrlichen Erklärungen."
+  description="Licht & Haut stellt LED-Masken und Rotlicht-Geräte vor, erklärt sie ehrlich und verlinkt auf die Angebote. So wählen wir aus und so verdienen wir Geld."
 >
   <p>
-    Licht &amp; Haut ist ein kleiner Online-Shop für LED-Pflegegeräte. Wir führen wenige,
-    ausgewählte Geräte und erklären verständlich, was sie können und was nicht.
+    Licht &amp; Haut ist eine kleine Seite über LED-Pflegegeräte. Wir stellen wenige, ausgewählte
+    Geräte vor und erklären verständlich, was sie können und was nicht.
+  </p>
+
+  <h2>So verdienen wir Geld</h2>
+  <p>
+    Wir verkaufen nichts selbst. Die Knöpfe „Zum Angebot“ führen zu {partner.shop}. Kaufst du
+    dort über einen unserer Links, erhalten wir vom Händler eine Provision. Für dich ändert sich
+    der Preis nicht. Solche Links sind mit einem Sternchen markiert.
+  </p>
+  <p>
+    Bestellung, Bezahlung, Lieferung, Rückgabe und Gewährleistung laufen über den Händler, bei dem
+    du kaufst.
   </p>
 
   <h2>Wie wir auswählen</h2>
   <ul>
     <li>Jedes Gerät muss seine Lichtfarben und Wellenlängen offen angeben.</li>
-    <li>Es muss ein CE-Zeichen tragen und mit deutscher oder englischer Anleitung kommen.</li>
-    <li>Es muss aus einem Lager in der EU verschickt werden, damit du nicht wochenlang wartest.</li>
+    <li>Technische Daten übernehmen wir aus dem Angebot und kennzeichnen sie mit „laut Anbieter“. Selbst gemessen haben wir sie nicht.</li>
+    <li>Bilder mit Vorher-Nachher-Vergleichen oder Heilversprechen zeigen wir nicht.</li>
   </ul>
 
   <h2>Was wir nicht versprechen</h2>
@@ -26,5 +38,5 @@ import Seite from '../layouts/Seite.astro';
   </p>
 
   <h2>So erreichst du uns</h2>
-  <p>Fragen vor oder nach dem Kauf beantworten wir per E-Mail. Die Adresse steht auf der <a href="/kontakt/">Kontaktseite</a>.</p>
+  <p>Fragen zu den Geräten oder zur Seite beantworten wir per E-Mail. Die Adresse steht auf der <a href="/kontakt/">Kontaktseite</a>.</p>
 </Seite>

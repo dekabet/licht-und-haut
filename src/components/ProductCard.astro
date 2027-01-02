@@ -1,6 +1,6 @@
 ---
 import type { Product } from '../data/products';
-import { euro } from '../data/site';
+import { circa, partner, partnerLink, partnerRel } from '../data/site';
 
 interface Props {
   product: Product;
@@ -31,7 +31,7 @@ const namen = [...new Set(product.waves.map(name))];
       )
     }
     {product.image2 && <img class="bild-zweites" src={product.image2} alt="" width="800" height="800" loading="lazy" />}
-    <button class="schnell" type="button" data-in-den-korb={product.slug}>In den Warenkorb</button>
+    <a class="schnell" href={partnerLink(product.offerUrl)} target="_blank" rel={partnerRel}>Zum Angebot bei {partner.shop}*</a>
   </div>
   <Heading><a class="titel" href={`/produkte/${product.slug}/`}>{product.title}</a></Heading>
   <p class="leise klein kurz">{product.short}</p>
@@ -43,5 +43,5 @@ const namen = [...new Set(product.waves.map(name))];
       </p>
     )
   }
-  <p class="preis">{euro(product.priceCents)}</p>
+  <p class="preis">{circa(product.offerCents)}</p>
 </article>

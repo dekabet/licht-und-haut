@@ -43,7 +43,7 @@ Eine Maske spielt ihre Stärken aus, wenn es dir ums Gesicht geht und die Routin
 - Du möchtest neben Rot auch blaues Licht nutzen.
 - Du reist viel und willst das Gerät mitnehmen.
 
-Unsere [LED-Gesichtsmaske aus Silikon](/produkte/led-gesichtsmaske-silikon/) ist für genau dieses Szenario gedacht: flexibles Material, Rot, Nahinfrarot und Blau in einem Gerät. Wie eine Sitzung abläuft, steht im Beitrag zur [Anwendung der LED-Maske](/ratgeber/led-maske-anwendung/).
+Die [LED-Gesichtsmaske aus Silikon](/produkte/led-gesichtsmaske-silikon/) ist für genau dieses Szenario gedacht: flexibles Material, Rot, Nahinfrarot und Blau in einem Gerät. Wie eine Sitzung abläuft, steht im Beitrag zur [Anwendung der LED-Maske](/ratgeber/led-maske-anwendung/).
 
 Die Grenzen: Eine Maske deckt nur ab, worauf sie liegt. Wer empfindlich auf Druck oder Wärme unter dem Material reagiert oder sich mit etwas vor dem Gesicht unwohl fühlt, wird mit einer Maske nicht glücklich.
 
@@ -56,7 +56,7 @@ Ein Panel ist die flexiblere Lichtquelle.
 - Du magst nichts im Gesicht tragen.
 - Du hast einen festen Platz, etwa am Schreibtisch oder Schminktisch, und sitzt dort ohnehin regelmäßig.
 
-Ein [Rotlicht-Lampe mit Standfuß](/produkte/rotlicht-lampe-standfuss/) ist dafür ein handliches Format: groß genug für Gesicht und Dekolleté, klein genug, um nicht den ganzen Raum zu bestimmen.
+Eine [Rotlicht-Lampe mit Standfuß](/produkte/rotlicht-lampe-standfuss/) ist dafür ein handliches Format: groß genug für Gesicht und Dekolleté, klein genug, um nicht den ganzen Raum zu bestimmen.
 
 Die Grenzen: Du musst für die Dauer der Sitzung im richtigen Abstand bleiben. Der Abstand ist beim Panel entscheidend, weil die Lichtmenge mit der Entfernung deutlich abnimmt. Wer ständig hin und her rückt, bekommt eine sehr ungleichmäßige Anwendung. Außerdem scheint das Licht direkt von vorn ins Gesicht, eine Schutzbrille ist hier keine Nebensache.
 

@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Icon from '../components/Icon.astro';
 import { products } from '../data/products';
-import { site, euro, artikelBild } from '../data/site';
+import { site, circa, partner, partnerLink, partnerRel, artikelBild } from '../data/site';
 import { faq } from '../data/faq';
 import { organizationLd } from '../lib/schema';
 
@@ -20,7 +20,7 @@ const folien = [
     bild: '/bilder/rotlicht-am-fenster.jpg',
     marke: 'Rotlicht für zu Hause',
     titel: 'Zehn Minuten rotes Licht am Abend.',
-    text: 'LED-Masken und Rotlicht-Geräte für deine Pflegeroutine. Aus der EU geliefert, ohne Zoll.',
+    text: 'LED-Masken und Rotlicht-Geräte für deine Pflegeroutine. Wir zeigen, was jedes Gerät kann und wo du es bekommst.',
     knopf: { href: `/produkte/${haupt.slug}/`, text: 'LED-Maske ansehen' },
     zweit: { href: '/produkte/', text: 'Alle Geräte' },
   },
@@ -79,19 +79,19 @@ const folien = [
   <section class="huelle abschnitt-eng">
     <div class="siegel">
       <div class="auftritt">
-        <Icon name="lkw" />
-        <h3>Versand aus der EU</h3>
-        <p>In {site.shipping.deliveryText} bei dir, ab {euro(site.shipping.freeFromCents)} kostenlos</p>
+        <Icon name="stern" />
+        <h3>Sieben Geräte</h3>
+        <p>Ausgewählt und einzeln beschrieben</p>
       </div>
       <div class="auftritt" data-verz="1">
-        <Icon name="zurueck" />
-        <h3>14 Tage Rückgabe</h3>
-        <p>Widerruf ohne Angabe von Gründen</p>
+        <Icon name="lkw" />
+        <h3>Kauf beim Händler</h3>
+        <p>Du bestellst direkt bei {partner.shop}</p>
       </div>
       <div class="auftritt" data-verz="2">
         <Icon name="schloss" />
-        <h3>Sicher bezahlen</h3>
-        <p>Verschlüsselt über Stripe</p>
+        <h3>Offen gesagt</h3>
+        <p>Links mit * bringen uns eine Provision</p>
       </div>
       <div class="auftritt" data-verz="3">
         <Icon name="auge" />
@@ -114,9 +114,9 @@ const folien = [
         <ul class="haken">
           {haupt.highlights.map((h) => <li>{h}</li>)}
         </ul>
-        <p class="preis-gross">{euro(haupt.priceCents)}</p>
+        <p class="preis-gross">{circa(haupt.offerCents)}</p>
         <div class="knoepfe">
-          <button class="knopf" type="button" data-in-den-korb={haupt.slug}>In den Warenkorb</button>
+          <a class="knopf" href={partnerLink(haupt.offerUrl)} target="_blank" rel={partnerRel}>Zum Angebot bei {partner.shop}*</a>
           <a class="knopf knopf-leer" href={`/produkte/${haupt.slug}/`}>Mehr erfahren</a>
         </div>
       </div>

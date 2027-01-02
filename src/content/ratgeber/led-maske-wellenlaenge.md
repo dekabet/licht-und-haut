@@ -74,6 +74,6 @@ Für die Sicherheit bedeutet es: Schau auch dann nicht in die LEDs, wenn sie aus
 
 ## Welche Kombination für den Anfang reicht
 
-Für die meisten Routinen genügen zwei bis drei Wellenlängenbereiche: Rot als Basis, Nahinfrarot als Ergänzung und Blau, wenn es zu deiner Haut passt. Unsere [LED-Gesichtsmaske aus Silikon](/produkte/led-gesichtsmaske-silikon/) kombiniert genau diese drei Lichtarten. Wer lieber größere Flächen wie Dekolleté oder Arme einbezieht, schaut sich eher ein [Rotlicht-Lampe mit Standfuß](/produkte/rotlicht-lampe-standfuss/) an.
+Für die meisten Routinen genügen zwei bis drei Wellenlängenbereiche: Rot als Basis, Nahinfrarot als Ergänzung und Blau, wenn es zu deiner Haut passt. Die [LED-Gesichtsmaske aus Silikon](/produkte/led-gesichtsmaske-silikon/) kombiniert genau diese drei Lichtarten. Wer lieber größere Flächen wie Dekolleté oder Arme einbezieht, schaut sich eher ein [Rotlicht-Lampe mit Standfuß](/produkte/rotlicht-lampe-standfuss/) an.
 
 In jedem Fall gilt: Die Geräte sind Kosmetikgeräte und ergänzen eine Pflegeroutine. Sie sind kein Ersatz für ärztliche Behandlung, und keine Wellenlänge ändert daran etwas.

@@ -49,7 +49,7 @@ Hohe LED-Zahlen sind ein beliebtes Werbeargument. Mehr LEDs können für eine gl
 
 Eine Maske wirkt im Alltag nur, wenn du sie gern aufsetzt. Starre Schalen liegen bei vielen Gesichtsformen an Nase und Stirn auf und stehen an den Wangen ab. Flexible Silikonmasken passen sich besser an, sind leichter und lassen sich einfacher reinigen und verstauen.
 
-Auch das Gewicht, verstellbare Bänder und ein Akku statt Kabel zur Steckdose entscheiden darüber, ob das Gerät nach vier Wochen noch benutzt wird oder im Schrank liegt. Unsere [LED-Gesichtsmaske aus Silikon](/produkte/led-gesichtsmaske-silikon/) für 99 Euro ist bewusst in diesem Bereich angesiedelt: flexibles Material und drei klar benannte Lichtarten, nämlich Rot, Nahinfrarot und Blau.
+Auch das Gewicht, verstellbare Bänder und ein Akku statt Kabel zur Steckdose entscheiden darüber, ob das Gerät nach vier Wochen noch benutzt wird oder im Schrank liegt. Die [LED-Gesichtsmaske aus Silikon](/produkte/led-gesichtsmaske-silikon/) für 99 Euro ist bewusst in diesem Bereich angesiedelt: flexibles Material und drei klar benannte Lichtarten, nämlich Rot, Nahinfrarot und Blau.
 
 ## Sicherheit und Kennzeichnung
 

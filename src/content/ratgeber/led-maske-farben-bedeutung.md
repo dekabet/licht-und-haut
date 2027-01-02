@@ -58,7 +58,7 @@ Du musst dich nicht auf eine Farbe festlegen. Ein einfacher Ausgangspunkt:
 - Mischhaut: überwiegend Rot, Blau nur gelegentlich und bei Bedarf.
 - Empfindliche Haut: mit Rot beginnen, kurze Sitzungen, Blau erst später testen.
 
-Unsere [LED-Gesichtsmaske aus Silikon](/produkte/led-gesichtsmaske-silikon/) bringt genau diese drei Farben mit: Rot, Nahinfrarot und Blau. Damit deckst du die üblichen Routinen ab, ohne für Modi zu bezahlen, die du nie einschaltest.
+Die [LED-Gesichtsmaske aus Silikon](/produkte/led-gesichtsmaske-silikon/) bringt genau diese drei Farben mit: Rot, Nahinfrarot und Blau. Damit deckst du die üblichen Routinen ab, ohne für Modi zu bezahlen, die du nie einschaltest.
 
 Wie lange und wie oft du die Maske tragen solltest, steht ausführlich im Beitrag zur [Anwendung der LED-Maske](/ratgeber/led-maske-anwendung/).
 

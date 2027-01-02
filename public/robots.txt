@@ -4,4 +4,4 @@ Disallow: /warenkorb/
 Disallow: /danke/
 Disallow: /api/
 
-Sitemap: https://lichtundhaut.de/sitemap-index.xml
+Sitemap: https://lichtroutine.de/sitemap-index.xml

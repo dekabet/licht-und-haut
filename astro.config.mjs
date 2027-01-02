@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://lichtundhaut.de',
+  site: 'https://lichtroutine.de',
   trailingSlash: 'always',
   integrations: [
     sitemap({

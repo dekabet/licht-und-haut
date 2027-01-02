@@ -1,4 +1,4 @@
-# Licht & Haut
+# Lichtroutine
 
 German affiliate site for LED and red-light beauty devices. Static site built with
 Astro, hosted on Cloudflare Pages. We do not sell anything: every product page

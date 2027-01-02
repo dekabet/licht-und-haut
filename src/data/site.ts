@@ -2,8 +2,8 @@
 // `npm run launch-check` lists what is still open.
 
 export const site = {
-  name: 'Licht & Haut',
-  url: 'https://lichtundhaut.de',
+  name: 'Lichtroutine',
+  url: 'https://lichtroutine.de',
   tagline: 'LED-Lichtpflege für zu Hause',
   description:
     'LED-Masken und Rotlicht-Geräte für deine Pflegeroutine: sieben Geräte mit Lichtfarben, Daten und Preis, dazu ein ehrlicher Ratgeber.',
